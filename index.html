@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Te invito a celebrar mis 65 Años</title>
+    <meta name="description" content="Sábado 23 de Enero de 2027 · 21:00 Hs. Entrá para abrir el sobre y confirmar tu asistencia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cumpleaños 65 de Norma" />
+    <meta property="og:description" content="Sábado 23 de Enero de 2027 · 21:00 Hs. Abrí el sobre 3D y confirmá tu asistencia." />
+    <meta property="og:url" content="https://norma-perez.github.io/invitacion-norma-65/" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -55,7 +60,7 @@
            ANIMACIÓN DEL SOBRE 3D
            ========================================== */
         .envelope-scene {
-            perspective: 1200px;
+            perspective: 1300px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -73,8 +78,8 @@
 
         .envelope-wrapper {
             position: relative;
-            width: min(90vw, 360px);
-            height: min(62vw, 248px);
+            width: min(90vw, 370px);
+            height: min(63vw, 255px);
             cursor: pointer;
             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             animation: floatEnvelope 3.8s ease-in-out infinite;
@@ -97,23 +102,30 @@
         .envelope-back {
             position: absolute;
             inset: 0;
-            background: linear-gradient(145deg, #252324 0%, #171617 100%);
-            border-radius: 6px;
-            border: 1px solid rgba(244, 220, 220, 0.25);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(107, 39, 55, 0.25);
+            background:
+                radial-gradient(circle at 25% 20%, rgba(244, 220, 220, 0.10), transparent 55%),
+                linear-gradient(155deg, #351c24 0%, #211519 55%, #171214 100%);
+            border-radius: 10px;
+            border: 1px solid rgba(197, 168, 128, 0.38);
+            box-shadow:
+                0 28px 60px -14px rgba(0, 0, 0, 0.85),
+                0 0 38px rgba(107, 39, 55, 0.28),
+                inset 0 0 0 1px rgba(244, 220, 220, 0.08);
             z-index: 1;
         }
 
         /* Carta interior que se desliza */
         .envelope-letter {
             position: absolute;
-            left: 5%;
-            right: 5%;
-            bottom: 8%;
+            left: 6%;
+            right: 6%;
+            bottom: 9%;
             height: 82%;
-            background: linear-gradient(180deg, #1f1e1f 0%, #191a1a 100%);
-            border: 1px solid rgba(197, 168, 128, 0.45);
-            border-radius: 4px;
+            background: linear-gradient(180deg, #2a2023 0%, #1c1819 100%);
+            border: 1px solid rgba(197, 168, 128, 0.55);
+            outline: 3px solid rgba(197, 168, 128, 0.12);
+            outline-offset: -7px;
+            border-radius: 6px;
             z-index: 2;
             display: flex;
             flex-direction: column;
@@ -121,12 +133,12 @@
             justify-content: center;
             padding: 1rem;
             text-align: center;
-            transition: transform 0.9s cubic-bezier(0.34, 1.3, 0.64, 1) 0.45s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: transform 0.95s cubic-bezier(0.34, 1.25, 0.64, 1) 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
         }
 
         .envelope-wrapper.is-open .envelope-letter {
-            transform: translateY(-65%);
+            transform: translateY(-66%);
         }
 
         /* Bolsillos frontales (izquierda, derecha, abajo) */
@@ -134,52 +146,56 @@
             position: absolute;
             inset: 0;
             z-index: 3;
-            border-radius: 6px;
+            border-radius: 10px;
             overflow: hidden;
             pointer-events: none;
         }
 
         .pocket-left {
             position: absolute;
-            top: 0; left: 0; bottom: 0; width: 52%;
-            background: linear-gradient(135deg, #272425 0%, #1e1c1d 100%);
+            top: 0; left: 0; bottom: 0; width: 53%;
+            background: linear-gradient(135deg, #3a2028 0%, #24161b 100%);
             clip-path: polygon(0 0, 100% 50%, 0 100%);
-            border-left: 1px solid rgba(244, 220, 220, 0.15);
+            box-shadow: inset -1px 0 0 rgba(197, 168, 128, 0.22);
         }
 
         .pocket-right {
             position: absolute;
-            top: 0; right: 0; bottom: 0; width: 52%;
-            background: linear-gradient(225deg, #272425 0%, #1e1c1d 100%);
+            top: 0; right: 0; bottom: 0; width: 53%;
+            background: linear-gradient(225deg, #3a2028 0%, #24161b 100%);
             clip-path: polygon(100% 0, 0 50%, 100% 100%);
-            border-right: 1px solid rgba(244, 220, 220, 0.15);
+            box-shadow: inset 1px 0 0 rgba(197, 168, 128, 0.22);
         }
 
         .pocket-bottom {
             position: absolute;
-            left: 0; right: 0; bottom: 0; height: 58%;
-            background: linear-gradient(0deg, #1b191a 0%, #2a2627 100%);
+            left: 0; right: 0; bottom: 0; height: 59%;
+            background:
+                radial-gradient(circle at 50% 12%, rgba(197, 168, 128, 0.14), transparent 60%),
+                linear-gradient(0deg, #1b1316 0%, #311b22 100%);
             clip-path: polygon(0 100%, 50% 0, 100% 100%);
-            border-bottom: 1px solid rgba(244, 220, 220, 0.25);
+            filter: drop-shadow(0 -4px 10px rgba(0, 0, 0, 0.45));
         }
 
         /* Solapa superior giratoria */
         .envelope-flap {
             position: absolute;
-            top: 0; left: 0; right: 0; height: 56%;
+            top: 0; left: 0; right: 0; height: 57%;
             transform-origin: top center;
-            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
             z-index: 4;
         }
 
         .flap-shape {
+            position: relative;
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, #2d292a 0%, #211e1f 100%);
+            background:
+                radial-gradient(circle at 50% 15%, rgba(244, 220, 220, 0.14), transparent 65%),
+                linear-gradient(180deg, #42242d 0%, #28171d 100%);
             clip-path: polygon(0 0, 50% 100%, 100% 0);
-            border-top: 1px solid rgba(197, 168, 128, 0.4);
-            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
         }
 
         .envelope-wrapper.is-open .envelope-flap {
@@ -187,31 +203,37 @@
             z-index: 1;
         }
 
-        /* Sello de lacre borgoña y dorado */
+        /* Sello de lacre orgánico borgoña y dorado */
         .wax-seal {
             position: absolute;
-            top: 52%;
+            top: 53%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 66px;
-            height: 66px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #9b3e4c 0%, #6b2737 55%, #461520 100%);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 2px 5px rgba(244, 220, 220, 0.25), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
-            border: 2px solid rgba(197, 168, 128, 0.55);
+            width: 80px;
+            height: 80px;
+            border-radius: 46% 54% 49% 51% / 53% 45% 55% 47%;
+            background:
+                radial-gradient(circle at 32% 28%, #c97a89 0%, #8a3647 45%, #4a1722 88%, #2e0d14 100%);
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, 0.72),
+                0 0 0 3px rgba(197, 168, 128, 0.22),
+                inset 0 2px 5px rgba(255, 232, 236, 0.35),
+                inset 0 -6px 10px rgba(24, 5, 9, 0.75);
+            border: 1px solid rgba(232, 198, 152, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 5;
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            transition: opacity 0.45s ease, transform 0.45s ease;
         }
 
         .wax-seal::before {
             content: '';
             position: absolute;
-            inset: 5px;
-            border-radius: 50%;
-            border: 1px dashed rgba(197, 168, 128, 0.6);
+            inset: 7px;
+            border-radius: 50% 47% 53% 50% / 48% 52% 48% 52%;
+            border: 1px solid rgba(244, 220, 220, 0.35);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.35);
         }
 
         .envelope-wrapper.is-open .wax-seal {
@@ -274,7 +296,7 @@
 
                 <!-- Carta asomando al abrir -->
                 <div class="envelope-letter">
-                    <span class="font-serif-body text-[11px] uppercase tracking-[0.2em] text-[#ebd1d1]/80">Mis</span>
+                    <span class="font-serif-body text-[11px] uppercase tracking-[0.22em] text-[#ebd1d1]/80">Norma</span>
                     <span class="font-display-italic text-5xl text-[#f4dcdc] leading-none my-1">65</span>
                     <span class="font-script text-2xl text-[#ebd1d1]">Años</span>
                 </div>
@@ -286,14 +308,20 @@
                     <div class="pocket-bottom"></div>
                 </div>
 
-                <!-- Solapa superior -->
+                <!-- Solapa superior con filo dorado -->
                 <div class="envelope-flap">
                     <div class="flap-shape"></div>
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 370 145" preserveAspectRatio="none">
+                        <polyline points="6,2 185,140 364,2" fill="none" stroke="rgba(197,168,128,0.45)" stroke-width="1.2" />
+                    </svg>
                 </div>
 
                 <!-- Sello de lacre -->
                 <div class="wax-seal">
-                    <span class="font-display-italic text-2xl font-semibold text-[#f4dcdc] tracking-tighter">65</span>
+                    <div class="relative flex flex-col items-center justify-center leading-none">
+                        <span class="font-script text-[10px] tracking-[0.18em] text-[#f4dcdc]/85 mb-0.5">Norma</span>
+                        <span class="font-display-italic text-[1.75rem] font-semibold text-[#f9ecec] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">65</span>
+                    </div>
                 </div>
             </div>
 
@@ -570,518 +598,4 @@
 
                     <!-- Botón Enviar -->
                     <button type="submit" id="submitRsvpBtn"
-                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#6b2737] to-[#8e3b46] hover:brightness-110 active:scale-[0.98] text-[#f4dcdc] font-sans-ui text-xs font-semibold tracking-[0.15em] uppercase shadow-lg transition-all flex items-center justify-center gap-2">
-                        <span>Enviar confirmación</span>
-                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Pantalla de Agradecimiento -->
-            <div id="rsvpSuccessContainer" class="hidden p-8 text-center flex-col items-center justify-center space-y-4">
-                <div class="w-16 h-16 rounded-full bg-[#6b2737]/40 border border-[#c5a880]/50 flex items-center justify-center text-[#f4dcdc] mx-auto">
-                    <i data-lucide="heart" class="w-7 h-7 fill-[#f4dcdc]/20"></i>
-                </div>
-                <h3 class="font-display-italic text-3xl text-[#f4dcdc]">¡Muchas gracias!</h3>
-                <p id="rsvpSuccessText" class="font-serif-body text-lg text-[#ebd1d1] leading-relaxed">
-                    Tu respuesta fue registrada con éxito. ¡Te esperamos para celebrar juntos!
-                </p>
-                <button id="backToInvitationFromSuccess" class="mt-4 px-8 py-3 rounded-full border border-[#c5a880]/50 text-[#f4dcdc] hover:bg-white/5 font-sans-ui text-xs uppercase tracking-widest transition-all">
-                    Volver a la invitación
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================================
-         4. MODAL: PIN DE SEGURIDAD PARA PANEL DE CONTROL
-         ================================================================ -->
-    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-xs bg-[#1f1e1f] border border-[#f4dcdc]/20 rounded-2xl p-6 text-center shadow-2xl">
-            <div class="w-12 h-12 rounded-full bg-[#6b2737]/30 border border-[#c5a880]/40 flex items-center justify-center mx-auto mb-3 text-[#c5a880]">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <h3 class="font-display-italic text-2xl text-[#f4dcdc] mb-1">Acceso Organizadora</h3>
-            <p class="font-sans-ui text-[11px] text-[#ebd1d1]/60 mb-4">Ingresá el PIN para ver la lista de invitados.<br><span class="text-[#c5a880]">(PIN de prueba: 1234)</span></p>
-            
-            <form id="pinForm" class="space-y-4">
-                <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••"
-                    class="w-full text-center tracking-[0.5em] text-xl py-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/20 text-[#f4dcdc] focus:outline-none focus:border-[#c5a880]">
-                <p id="pinError" class="hidden text-xs font-sans-ui text-rose-400">PIN incorrecto. Intentá nuevamente.</p>
-                <div class="flex gap-2">
-                    <button type="button" id="cancelPinBtn" class="flex-1 py-2.5 rounded-xl border border-[#f4dcdc]/15 text-[#ebd1d1]/70 font-sans-ui text-xs hover:bg-white/5">Cancelar</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#6b2737] text-[#f4dcdc] font-sans-ui text-xs font-medium hover:brightness-110">Entrar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================================================================
-         5. VISTA: PANEL DE CONTROL (ORGANIZADORA)
-         ================================================================ -->
-    <section id="adminPanel" class="hidden min-h-screen bg-[#151516] text-[#f4dcdc] p-4 sm:p-8 font-sans-ui">
-        <div class="max-w-5xl mx-auto space-y-6">
-            
-            <!-- Header Panel -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#f4dcdc]/10 pb-5">
-                <div>
-                    <h1 class="font-display-italic text-3xl text-[#f4dcdc]">Panel de Control — 65 Años</h1>
-                    <p class="text-xs text-[#ebd1d1]/60 mt-1 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                        Base de datos conectada en tiempo real
-                    </p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button id="exportCsvBtn" class="px-4 py-2.5 rounded-xl bg-[#64705e] hover:brightness-110 text-white text-xs font-medium flex items-center gap-2 transition-all">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        Exportar a CSV / Excel
-                    </button>
-                    <button id="closeAdminBtn" class="px-4 py-2.5 rounded-xl border border-[#f4dcdc]/20 hover:bg-white/5 text-[#f4dcdc] text-xs font-medium flex items-center gap-2 transition-all">
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                        Volver a la invitación
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tarjetas de estadísticas en tiempo real -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-[#1e1d1e] border border-[#f4dcdc]/10 rounded-2xl p-5">
-                    <p class="text-[11px] uppercase tracking-wider text-[#ebd1d1]/60 mb-1">Respuestas recibidas</p>
-                    <p id="statTotalResponses" class="text-3xl font-semibold text-[#f4dcdc]">0</p>
-                </div>
-                <div class="bg-[#1e1d1e] border border-emerald-500/20 rounded-2xl p-5">
-                    <p class="text-[11px] uppercase tracking-wider text-emerald-300/80 mb-1">Personas confirmadas (Sí)</p>
-                    <p id="statTotalAttending" class="text-3xl font-semibold text-emerald-300">0</p>
-                </div>
-                <div class="bg-[#1e1d1e] border border-rose-500/20 rounded-2xl p-5">
-                    <p class="text-[11px] uppercase tracking-wider text-rose-300/80 mb-1">No asisten (Respuestas)</p>
-                    <p id="statTotalDeclined" class="text-3xl font-semibold text-rose-300">0</p>
-                </div>
-            </div>
-
-            <!-- Tabla de invitados -->
-            <div class="bg-[#1e1d1e] border border-[#f4dcdc]/10 rounded-2xl overflow-hidden shadow-xl">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-[#191a1a] border-b border-[#f4dcdc]/10 text-[11px] uppercase tracking-wider text-[#ebd1d1]/60">
-                                <th class="py-3.5 px-4">Nombre y Apellido</th>
-                                <th class="py-3.5 px-4">Estado</th>
-                                <th class="py-3.5 px-4 text-center">Cant.</th>
-                                <th class="py-3.5 px-4">Restricciones</th>
-                                <th class="py-3.5 px-4">Mensaje</th>
-                                <th class="py-3.5 px-4">Fecha</th>
-                                <th class="py-3.5 px-4 text-right">Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody id="rsvpTableBody" class="divide-y divide-[#f4dcdc]/5 text-sm">
-                            <tr>
-                                <td colspan="7" class="py-10 text-center text-[#ebd1d1]/40 text-xs">
-                                    Cargando confirmaciones...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================================================================
-         MODAL DE CONFIRMACIÓN PARA ELIMINAR REGISTRO (Sin usar confirm())
-         ================================================================ -->
-    <div id="deleteConfirmModal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-xs bg-[#1f1e1f] border border-rose-500/30 rounded-2xl p-6 text-center shadow-2xl">
-            <h3 class="font-display-italic text-2xl text-[#f4dcdc] mb-2">¿Eliminar registro?</h3>
-            <p id="deleteTargetName" class="font-sans-ui text-xs text-[#ebd1d1]/70 mb-5"></p>
-            <div class="flex gap-2">
-                <button id="cancelDeleteBtn" class="flex-1 py-2.5 rounded-xl border border-[#f4dcdc]/15 text-[#ebd1d1]/70 font-sans-ui text-xs hover:bg-white/5">Cancelar</button>
-                <button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-700 text-white font-sans-ui text-xs font-medium hover:bg-rose-600">Eliminar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================================
-         LÓGICA DE LA APLICACIÓN + CONEXIÓN A GOOGLE SHEETS
-         ================================================================ -->
-    <script>
-        // ============================================================
-        // CONFIGURACIÓN EDITABLE DEL EVENTO
-        // ============================================================
-        const ADMIN_PIN = "1234"; // Cambiá este PIN cuando compartas la invitación real
-        const SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwQVS4ng78C0GYuS1_8n3CMSBufg7Nx85q1u_tv8dtsXOhCV3vz3mpRuqBYA8ZlME2h3Q/exec";
-        const STORAGE_KEY = "rsvp_65_anos_records";
-
-        // Inicializar iconos de Lucide
-        lucide.createIcons();
-
-        // ============================================================
-        // REFERENCIAS DEL DOM
-        // ============================================================
-        const envelopeScreen = document.getElementById('envelopeScreen');
-        const envelopeWrapper = document.getElementById('envelopeWrapper');
-        const invitationScreen = document.getElementById('invitationScreen');
-        const replayEnvelopeBtn = document.getElementById('replayEnvelopeBtn');
-
-        const rsvpModal = document.getElementById('rsvpModal');
-        const openRsvpBtn = document.getElementById('openRsvpBtn');
-        const closeRsvpBtn = document.getElementById('closeRsvpBtn');
-        const rsvpForm = document.getElementById('rsvpForm');
-        const rsvpFormContainer = document.getElementById('rsvpFormContainer');
-        const rsvpSuccessContainer = document.getElementById('rsvpSuccessContainer');
-        const rsvpSuccessText = document.getElementById('rsvpSuccessText');
-        const backToInvitationFromSuccess = document.getElementById('backToInvitationFromSuccess');
-        const rsvpError = document.getElementById('rsvpError');
-        const submitRsvpBtn = document.getElementById('submitRsvpBtn');
-
-        const btnAttendYes = document.getElementById('btnAttendYes');
-        const btnAttendNo = document.getElementById('btnAttendNo');
-        const guestAttending = document.getElementById('guestAttending');
-        const guestCountWrapper = document.getElementById('guestCountWrapper');
-        const dietaryWrapper = document.getElementById('dietaryWrapper');
-
-        const openAdminBtn = document.getElementById('openAdminBtn');
-        const pinModal = document.getElementById('pinModal');
-        const pinForm = document.getElementById('pinForm');
-        const pinInput = document.getElementById('pinInput');
-        const pinError = document.getElementById('pinError');
-        const cancelPinBtn = document.getElementById('cancelPinBtn');
-
-        const adminPanel = document.getElementById('adminPanel');
-        const closeAdminBtn = document.getElementById('closeAdminBtn');
-        const exportCsvBtn = document.getElementById('exportCsvBtn');
-        const rsvpTableBody = document.getElementById('rsvpTableBody');
-        const statTotalResponses = document.getElementById('statTotalResponses');
-        const statTotalAttending = document.getElementById('statTotalAttending');
-        const statTotalDeclined = document.getElementById('statTotalDeclined');
-
-        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
-        const deleteTargetName = document.getElementById('deleteTargetName');
-        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
-        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-
-        // Estado en memoria sincronizado con localStorage
-        let rsvpRecords = [];
-        let pendingDeleteId = null;
-
-        function loadLocalRecords() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                rsvpRecords = raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                rsvpRecords = [];
-            }
-            renderAdminPanel();
-        }
-
-        function saveLocalRecords() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvpRecords));
-            } catch (e) {
-                console.warn("No se pudo guardar en localStorage:", e);
-            }
-        }
-
-        // ============================================================
-        // 1. ANIMACIÓN DEL SOBRE
-        // ============================================================
-        let envelopeOpened = false;
-        envelopeWrapper.addEventListener('click', () => {
-            if (envelopeOpened) return;
-            envelopeOpened = true;
-            envelopeWrapper.classList.add('is-open');
-
-            // Desvanecer el sobre y mostrar la invitación
-            setTimeout(() => {
-                envelopeScreen.classList.add('opened');
-                setTimeout(() => {
-                    envelopeScreen.classList.add('hidden');
-                    invitationScreen.classList.remove('hidden');
-                    invitationScreen.classList.add('flex');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }, 650);
-            }, 1350);
-        });
-
-        replayEnvelopeBtn.addEventListener('click', () => {
-            envelopeOpened = false;
-            invitationScreen.classList.add('hidden');
-            invitationScreen.classList.remove('flex');
-            envelopeScreen.classList.remove('hidden');
-            setTimeout(() => {
-                envelopeWrapper.classList.remove('is-open');
-                envelopeScreen.classList.remove('opened');
-            }, 50);
-        });
-
-        // ============================================================
-        // 2. MODAL RSVP Y SELECTOR DE ASISTENCIA
-        // ============================================================
-        function setAttendanceUI(isYes) {
-            guestAttending.value = isYes ? 'Sí' : 'No';
-            if (isYes) {
-                btnAttendYes.className = "attend-option py-3 px-3 rounded-xl border border-[#c5a880] bg-[#6b2737] text-[#f4dcdc] font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5";
-                btnAttendNo.className = "attend-option py-3 px-3 rounded-xl border border-[#f4dcdc]/20 bg-[#161516] text-[#ebd1d1]/70 font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5";
-                guestCountWrapper.classList.remove('hidden');
-                dietaryWrapper.classList.remove('hidden');
-            } else {
-                btnAttendNo.className = "attend-option py-3 px-3 rounded-xl border border-[#c5a880] bg-[#6b2737] text-[#f4dcdc] font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5";
-                btnAttendYes.className = "attend-option py-3 px-3 rounded-xl border border-[#f4dcdc]/20 bg-[#161516] text-[#ebd1d1]/70 font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5";
-                guestCountWrapper.classList.add('hidden');
-                dietaryWrapper.classList.add('hidden');
-            }
-        }
-
-        btnAttendYes.addEventListener('click', () => setAttendanceUI(true));
-        btnAttendNo.addEventListener('click', () => setAttendanceUI(false));
-
-        function openRsvpModal() {
-            rsvpError.classList.add('hidden');
-            rsvpFormContainer.classList.remove('hidden');
-            rsvpSuccessContainer.classList.add('hidden');
-            rsvpSuccessContainer.classList.remove('flex');
-            rsvpModal.classList.remove('hidden');
-        }
-
-        function closeRsvpModal() {
-            rsvpModal.classList.add('hidden');
-        }
-
-        openRsvpBtn.addEventListener('click', openRsvpModal);
-        closeRsvpBtn.addEventListener('click', closeRsvpModal);
-        backToInvitationFromSuccess.addEventListener('click', closeRsvpModal);
-
-        // Enviar confirmación a Google Sheets + respaldo local
-        rsvpForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            rsvpError.classList.add('hidden');
-
-            const name = document.getElementById('guestName').value.trim();
-            const attending = guestAttending.value;
-            const count = attending === 'Sí' ? parseInt(document.getElementById('guestCount').value, 10) : 0;
-            const dietary = attending === 'Sí' ? document.getElementById('guestDietary').value.trim() : '';
-            const message = document.getElementById('guestMessage').value.trim();
-
-            if (!name) {
-                rsvpError.textContent = "Por favor, ingresá tu nombre y apellido.";
-                rsvpError.classList.remove('hidden');
-                return;
-            }
-
-            submitRsvpBtn.disabled = true;
-            submitRsvpBtn.innerHTML = '<span>Guardando...</span>';
-
-            try {
-                const now = new Date();
-                // Formato local para la tabla de control
-                const localRecord = {
-                    id: 'rsvp_' + now.getTime(),
-                    name,
-                    attending,
-                    count,
-                    dietary,
-                    message,
-                    createdAt: now.toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }),
-                    createdAtMs: now.getTime()
-                };
-
-                // Formato exacto que espera doPost(e) en Google Apps Script
-                const sheetsPayload = {
-                    nombre: name,
-                    asistencia: attending,
-                    cantidad: count,
-                    restricciones: dietary,
-                    mensaje: message
-                };
-
-                // Guardar respaldo local primero
-                rsvpRecords.unshift(localRecord);
-                saveLocalRecords();
-                renderAdminPanel();
-
-                // Enviar a Google Sheets (mode: 'no-cors' evita bloqueos CORS con Apps Script)
-                if (SHEETS_WEB_APP_URL) {
-                    await fetch(SHEETS_WEB_APP_URL, {
-                        method: "POST",
-                        mode: "no-cors",
-                        headers: { "Content-Type": "text/plain;charset=utf-8" },
-                        body: JSON.stringify(sheetsPayload)
-                    });
-                }
-
-                // Mostrar agradecimiento
-                rsvpSuccessText.textContent = attending === 'Sí'
-                    ? `¡Gracias ${name}! Registramos tu confirmación para ${count} ${count === 1 ? 'persona' : 'personas'}. ¡Te esperamos!`
-                    : `¡Gracias por avisar, ${name}! Te vamos a extrañar y agradecemos tus palabras.`;
-
-                rsvpForm.reset();
-                setAttendanceUI(true);
-                rsvpFormContainer.classList.add('hidden');
-                rsvpSuccessContainer.classList.remove('hidden');
-                rsvpSuccessContainer.classList.add('flex');
-                lucide.createIcons();
-            } catch (err) {
-                console.error("Error al enviar RSVP a Google Sheets:", err);
-                rsvpError.textContent = "Ocurrió un problema de conexión al enviar. Tu respuesta quedó guardada en este dispositivo.";
-                rsvpError.classList.remove('hidden');
-            } finally {
-                submitRsvpBtn.disabled = false;
-                submitRsvpBtn.innerHTML = '<span>Enviar confirmación</span><i data-lucide="send" class="w-3.5 h-3.5"></i>';
-                lucide.createIcons();
-            }
-        });
-
-        // ============================================================
-        // 3. PANEL DE CONTROL (PIN + TABLA + CSV)
-        // ============================================================
-        openAdminBtn.addEventListener('click', () => {
-            pinInput.value = '';
-            pinError.classList.add('hidden');
-            pinModal.classList.remove('hidden');
-            setTimeout(() => pinInput.focus(), 100);
-        });
-
-        cancelPinBtn.addEventListener('click', () => {
-            pinModal.classList.add('hidden');
-        });
-
-        pinForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (pinInput.value.trim() === ADMIN_PIN) {
-                pinModal.classList.add('hidden');
-                invitationScreen.classList.add('hidden');
-                invitationScreen.classList.remove('flex');
-                adminPanel.classList.remove('hidden');
-                renderAdminPanel();
-                window.scrollTo({ top: 0 });
-            } else {
-                pinError.classList.remove('hidden');
-                pinInput.select();
-            }
-        });
-
-        closeAdminBtn.addEventListener('click', () => {
-            adminPanel.classList.add('hidden');
-            invitationScreen.classList.remove('hidden');
-            invitationScreen.classList.add('flex');
-            window.scrollTo({ top: 0 });
-        });
-
-        function renderAdminPanel() {
-            const totalResponses = rsvpRecords.length;
-            let totalAttendingPeople = 0;
-            let totalDeclined = 0;
-
-            rsvpRecords.forEach(r => {
-                if (r.attending === 'Sí') {
-                    totalAttendingPeople += Number(r.count || 0);
-                } else {
-                    totalDeclined += 1;
-                }
-            });
-
-            statTotalResponses.textContent = totalResponses;
-            statTotalAttending.textContent = totalAttendingPeople;
-            statTotalDeclined.textContent = totalDeclined;
-
-            if (rsvpRecords.length === 0) {
-                rsvpTableBody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="py-10 text-center text-[#ebd1d1]/40 text-xs">
-                            Aún no hay confirmaciones registradas en este dispositivo. ¡Hacé una prueba desde la invitación!
-                        </td>
-                    </tr>`;
-                return;
-            }
-
-            rsvpTableBody.innerHTML = rsvpRecords.map((r) => {
-                const isYes = r.attending === 'Sí';
-                const badge = isYes
-                    ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Asiste</span>`
-                    : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30">No asiste</span>`;
-
-                return `
-                    <tr class="hover:bg-white/[0.02] transition-colors">
-                        <td class="py-3.5 px-4 font-medium text-[#f4dcdc] whitespace-nowrap">${escapeHtml(r.name)}</td>
-                        <td class="py-3.5 px-4 whitespace-nowrap">${badge}</td>
-                        <td class="py-3.5 px-4 text-center text-[#ebd1d1]">${isYes ? r.count : '-'}</td>
-                        <td class="py-3.5 px-4 text-xs text-[#ebd1d1]/80 max-w-[180px]">${escapeHtml(r.dietary || '-')}</td>
-                        <td class="py-3.5 px-4 text-xs text-[#ebd1d1]/80 max-w-[220px]">${escapeHtml(r.message || '-')}</td>
-                        <td class="py-3.5 px-4 text-[11px] text-[#ebd1d1]/50 whitespace-nowrap">${escapeHtml(r.createdAt || '')}</td>
-                        <td class="py-3.5 px-4 text-right">
-                            <button data-delete-id="${r.id}" data-delete-name="${escapeHtml(r.name)}" class="delete-row-btn p-1.5 rounded-lg text-rose-400/70 hover:text-rose-300 hover:bg-rose-500/10 transition-colors" title="Eliminar registro">
-                                <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
-                            </button>
-                        </td>
-                    </tr>`;
-            }).join('');
-
-            lucide.createIcons();
-
-            // Vincular botones de eliminar
-            document.querySelectorAll('.delete-row-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    pendingDeleteId = btn.getAttribute('data-delete-id');
-                    deleteTargetName.textContent = `Se eliminará la respuesta de "${btn.getAttribute('data-delete-name')}".`;
-                    deleteConfirmModal.classList.remove('hidden');
-                });
-            });
-        }
-
-        cancelDeleteBtn.addEventListener('click', () => {
-            pendingDeleteId = null;
-            deleteConfirmModal.classList.add('hidden');
-        });
-
-        confirmDeleteBtn.addEventListener('click', () => {
-            if (!pendingDeleteId) return;
-            rsvpRecords = rsvpRecords.filter(r => r.id !== pendingDeleteId);
-            saveLocalRecords();
-            renderAdminPanel();
-            pendingDeleteId = null;
-            deleteConfirmModal.classList.add('hidden');
-        });
-
-        // Exportar a CSV (compatible con Excel)
-        exportCsvBtn.addEventListener('click', () => {
-            if (rsvpRecords.length === 0) return;
-
-            const headers = ['Nombre y Apellido', 'Estado', 'Cantidad', 'Restricciones', 'Mensaje', 'Fecha'];
-            const rows = rsvpRecords.map(r => [
-                csvEscape(r.name),
-                csvEscape(r.attending),
-                r.attending === 'Sí' ? r.count : 0,
-                csvEscape(r.dietary || ''),
-                csvEscape(r.message || ''),
-                csvEscape(r.createdAt || '')
-            ]);
-
-            const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(row => row.join(';'))].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `confirmaciones_65_anos_${new Date().toISOString().slice(0,10)}.csv`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        });
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function csvEscape(str) {
-            return `"${String(str).replace(/"/g, '""')}"`;
-        }
-
-        // Cargar registros locales al iniciar
-        loadLocalRecords();
-    </script>
-</body>
-</html>
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#6b2737] to-[#8e3b46] hover:brightness-110 active:scale-[0.98] text-[#f4dcdc] font-sans-ui text-xs font-semibold tracking-[0.15em] uppercase shadow-lg transition-all
