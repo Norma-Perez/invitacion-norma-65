@@ -19,7 +19,6 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Variables de color basadas en la tarjeta */
         :root {
             --bg-dark: #191a1a;
             --card-dark: #1c1c1c;
@@ -41,20 +40,10 @@
             background-image: radial-gradient(circle at 50% 20%, rgba(107, 39, 55, 0.14) 0%, rgba(25, 26, 26, 1) 70%);
         }
 
-        /* Clases tipográficas */
-        .font-script {
-            font-family: 'Great Vibes', cursive;
-        }
-        .font-display-italic {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-        }
-        .font-serif-body {
-            font-family: 'Cormorant Garamond', serif;
-        }
-        .font-sans-ui {
-            font-family: 'Montserrat', sans-serif;
-        }
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-display-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+        .font-serif-body { font-family: 'Cormorant Garamond', serif; }
+        .font-sans-ui { font-family: 'Montserrat', sans-serif; }
 
         /* ==========================================
            ANIMACIÓN DEL SOBRE 3D
@@ -81,6 +70,8 @@
             width: min(90vw, 370px);
             height: min(63vw, 255px);
             cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             animation: floatEnvelope 3.8s ease-in-out infinite;
         }
@@ -91,6 +82,7 @@
 
         .envelope-wrapper.is-open {
             animation: none;
+            pointer-events: none;
         }
 
         @keyframes floatEnvelope {
@@ -98,7 +90,6 @@
             50% { transform: translateY(-8px); }
         }
 
-        /* Cuerpo trasero del sobre */
         .envelope-back {
             position: absolute;
             inset: 0;
@@ -114,7 +105,6 @@
             z-index: 1;
         }
 
-        /* Carta interior que se desliza */
         .envelope-letter {
             position: absolute;
             left: 6%;
@@ -141,7 +131,6 @@
             transform: translateY(-66%);
         }
 
-        /* Bolsillos frontales (izquierda, derecha, abajo) */
         .envelope-front {
             position: absolute;
             inset: 0;
@@ -177,7 +166,6 @@
             filter: drop-shadow(0 -4px 10px rgba(0, 0, 0, 0.45));
         }
 
-        /* Solapa superior giratoria */
         .envelope-flap {
             position: absolute;
             top: 0; left: 0; right: 0; height: 57%;
@@ -185,6 +173,7 @@
             transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
             z-index: 4;
+            pointer-events: none;
         }
 
         .flap-shape {
@@ -203,7 +192,7 @@
             z-index: 1;
         }
 
-        /* Sello de lacre orgánico borgoña y dorado */
+        /* Sello de lacre orgánico solo con 65 */
         .wax-seal {
             position: absolute;
             top: 53%;
@@ -224,6 +213,7 @@
             align-items: center;
             justify-content: center;
             z-index: 5;
+            pointer-events: none;
             transition: opacity 0.45s ease, transform 0.45s ease;
         }
 
@@ -241,9 +231,6 @@
             transform: translate(-50%, -50%) scale(0.6);
         }
 
-        /* ==========================================
-           TARJETA DE INVITACIÓN
-           ========================================== */
         .invitation-card {
             background-color: var(--card-dark);
             border: 1px solid rgba(244, 220, 220, 0.16);
@@ -252,7 +239,6 @@
             overflow: hidden;
         }
 
-        /* Animación de entrada */
         .fade-up-enter {
             animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -262,27 +248,15 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Scrollbar personalizada */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #191a1a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #6b2737;
-            border-radius: 3px;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #191a1a; }
+        ::-webkit-scrollbar-thumb { background: #6b2737; border-radius: 3px; }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#6b2737] selection:text-[#f4dcdc]">
 
-    <!-- ================================================================
-         1. PANTALLA INICIAL: EL SOBRE INTERACTIVO
-         ================================================================ -->
+    <!-- 1. PANTALLA INICIAL: EL SOBRE INTERACTIVO -->
     <div id="envelopeScreen" class="envelope-scene fixed inset-0 z-50 bg-[#191a1a]">
-        <!-- Sutil decoración de fondo -->
         <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: radial-gradient(#f4dcdc 0.7px, transparent 0.7px); background-size: 28px 28px;"></div>
 
         <div class="relative z-10 flex flex-col items-center text-center">
@@ -290,25 +264,21 @@
                 Tenés una invitación especial
             </p>
 
-            <!-- Sobre 3D -->
-            <div id="envelopeWrapper" class="envelope-wrapper" role="button" aria-label="Abrir invitación">
+            <div id="envelopeWrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir invitación">
                 <div class="envelope-back"></div>
 
-                <!-- Carta asomando al abrir -->
                 <div class="envelope-letter">
                     <span class="font-serif-body text-[11px] uppercase tracking-[0.22em] text-[#ebd1d1]/80">Norma</span>
                     <span class="font-display-italic text-5xl text-[#f4dcdc] leading-none my-1">65</span>
                     <span class="font-script text-2xl text-[#ebd1d1]">Años</span>
                 </div>
 
-                <!-- Solapas frontales -->
                 <div class="envelope-front">
                     <div class="pocket-left"></div>
                     <div class="pocket-right"></div>
                     <div class="pocket-bottom"></div>
                 </div>
 
-                <!-- Solapa superior con filo dorado -->
                 <div class="envelope-flap">
                     <div class="flap-shape"></div>
                     <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 370 145" preserveAspectRatio="none">
@@ -316,12 +286,8 @@
                     </svg>
                 </div>
 
-                <!-- Sello de lacre -->
                 <div class="wax-seal">
-                    <div class="relative flex flex-col items-center justify-center leading-none">
-                        <span class="font-script text-[10px] tracking-[0.18em] text-[#f4dcdc]/85 mb-0.5">Norma</span>
-                        <span class="font-display-italic text-[1.75rem] font-semibold text-[#f9ecec] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">65</span>
-                    </div>
+                    <span class="relative font-display-italic text-[2.05rem] font-semibold text-[#f9ecec] tracking-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">65</span>
                 </div>
             </div>
 
@@ -333,15 +299,9 @@
         </div>
     </div>
 
-    <!-- ================================================================
-         2. VISTA PRINCIPAL: INVITACIÓN COMPLETA
-         ================================================================ -->
+    <!-- 2. VISTA PRINCIPAL: INVITACIÓN COMPLETA -->
     <main id="invitationScreen" class="hidden min-h-screen flex-col items-center justify-center px-3 py-8 sm:py-12">
-        
-        <!-- Tarjeta Vertical Elegante -->
         <article class="invitation-card w-full max-w-[440px] rounded-2xl fade-up-enter">
-            
-            <!-- Decoración floral SVG en el borde izquierdo (Peonías rosa, borgoña y hojas salvia) -->
             <svg class="absolute top-0 left-0 h-full w-32 sm:w-40 pointer-events-none select-none opacity-95" viewBox="0 0 180 760" preserveAspectRatio="xMinYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <radialGradient id="peonyLight" cx="45%" cy="40%" r="55%">
@@ -360,37 +320,26 @@
                         <stop offset="100%" stop-color="#7c3e4c"/>
                     </radialGradient>
                 </defs>
-
-                <!-- Hojas verde salvia (arriba) -->
                 <path d="M25 60 C65 20, 120 15, 145 25 C115 55, 70 75, 25 60 Z" fill="#4f5c4a" opacity="0.85"/>
                 <path d="M10 155 C60 120, 110 135, 130 160 C85 180, 40 185, 10 155 Z" fill="#64705e" opacity="0.8"/>
                 <path d="M-10 210 C45 190, 95 210, 105 235 C65 255, 20 245, -10 210 Z" fill="#3f4a3c" opacity="0.85"/>
-
-                <!-- Peonía superior borgoña suave -->
                 <g transform="translate(70, 55)">
                     <circle cx="0" cy="0" r="46" fill="#4e2934" opacity="0.9"/>
                     <ellipse cx="-14" cy="-8" rx="24" ry="18" transform="rotate(-25 -14 -8)" fill="#7d4a57"/>
                     <ellipse cx="14" cy="4" rx="22" ry="16" transform="rotate(20 14 4)" fill="#6b3b47"/>
                     <ellipse cx="0" cy="-4" rx="16" ry="12" fill="#b88d97" opacity="0.7"/>
                 </g>
-
-                <!-- Peonía principal rosa empolvado (arriba izquierda) -->
                 <g transform="translate(18, 125)">
                     <circle cx="0" cy="0" r="62" fill="url(#peonyLight)"/>
                     <ellipse cx="-18" cy="-16" rx="34" ry="24" transform="rotate(-30 -18 -16)" fill="#f4dcdc" opacity="0.85"/>
                     <ellipse cx="22" cy="-12" rx="30" ry="22" transform="rotate(25 22 -12)" fill="#ebd1d1" opacity="0.75"/>
                     <ellipse cx="10" cy="20" rx="32" ry="24" transform="rotate(-15 10 20)" fill="#d49ca6" opacity="0.8"/>
                     <ellipse cx="-15" cy="22" rx="28" ry="20" transform="rotate(35 -15 22)" fill="#e8bec6" opacity="0.85"/>
-                    <!-- Centro dorado -->
                     <circle cx="4" cy="2" r="11" fill="#c5a880" opacity="0.75"/>
                     <circle cx="4" cy="2" r="5" fill="#7a5937" opacity="0.6"/>
                 </g>
-
-                <!-- Hojas centrales -->
                 <path d="M5 350 C55 310, 115 320, 138 345 C90 368, 40 370, 5 350 Z" fill="#525f4d" opacity="0.85"/>
                 <path d="M-15 445 C40 415, 95 430, 110 460 C65 480, 15 475, -15 445 Z" fill="#64705e" opacity="0.75"/>
-
-                <!-- Peonía borgoña profunda (centro) -->
                 <g transform="translate(15, 315)">
                     <circle cx="0" cy="0" r="68" fill="url(#peonyDeep)"/>
                     <ellipse cx="22" cy="-18" rx="34" ry="24" transform="rotate(20 22 -18)" fill="#8e3b46" opacity="0.85"/>
@@ -399,13 +348,9 @@
                     <ellipse cx="0" cy="-4" rx="22" ry="16" fill="#a85060" opacity="0.7"/>
                     <circle cx="4" cy="0" r="10" fill="#ebd1d1" opacity="0.5"/>
                 </g>
-
-                <!-- Hojas inferiores y capullo -->
                 <path d="M12 580 C70 540, 130 565, 148 595 C100 620, 45 615, 12 580 Z" fill="#4f5c4a" opacity="0.85"/>
                 <path d="M-5 660 C50 630, 95 660, 108 705 C60 720, 10 705, -5 660 Z" fill="#3a453f" opacity="0.85"/>
                 <path d="M25 690 C75 680, 120 710, 128 745 C80 755, 35 735, 25 690 Z" fill="#64705e" opacity="0.75"/>
-
-                <!-- Peonía rosa inferior izquierda -->
                 <g transform="translate(8, 520)">
                     <circle cx="0" cy="0" r="64" fill="url(#peonyBlush)"/>
                     <ellipse cx="20" cy="-16" rx="32" ry="22" transform="rotate(30 20 -16)" fill="#f7e2e2" opacity="0.85"/>
@@ -413,8 +358,6 @@
                     <ellipse cx="18" cy="18" rx="30" ry="20" transform="rotate(-20 18 18)" fill="#d694a2" opacity="0.8"/>
                     <circle cx="6" cy="2" r="12" fill="#d9a66c" opacity="0.65"/>
                 </g>
-
-                <!-- Capullo cerrado -->
                 <g transform="translate(82, 565) rotate(25)">
                     <ellipse cx="0" cy="0" rx="22" ry="28" fill="#8e3b46"/>
                     <ellipse cx="-4" cy="-6" rx="14" ry="20" fill="#e5b3bc" opacity="0.85"/>
@@ -422,25 +365,13 @@
                 </g>
             </svg>
 
-            <!-- Contenido textual de la invitación -->
             <div class="relative z-10 pl-24 sm:pl-32 pr-6 py-12 text-center flex flex-col items-center">
-                
-                <p class="font-serif-body text-[#f4dcdc] text-base sm:text-lg tracking-wide mb-1">
-                    Te invito a celebrar mis
-                </p>
+                <p class="font-serif-body text-[#f4dcdc] text-base sm:text-lg tracking-wide mb-1">Te invito a celebrar mis</p>
+                <h1 class="font-display-italic text-[5.2rem] sm:text-[6rem] leading-[0.88] text-[#f4dcdc] font-medium tracking-tight drop-shadow-sm select-none">65</h1>
+                <span class="font-script text-[2.8rem] sm:text-[3.2rem] text-[#ebd1d1] leading-none mt-1 mb-5">Años</span>
 
-                <!-- 65 Años -->
-                <h1 class="font-display-italic text-[5.2rem] sm:text-[6rem] leading-[0.88] text-[#f4dcdc] font-medium tracking-tight drop-shadow-sm select-none">
-                    65
-                </h1>
-                <span class="font-script text-[2.8rem] sm:text-[3.2rem] text-[#ebd1d1] leading-none mt-1 mb-5">
-                    Años
-                </span>
-
-                <!-- Línea divisoria -->
                 <div class="w-40 h-[1px] bg-gradient-to-r from-transparent via-[#f4dcdc]/60 to-transparent mb-6"></div>
 
-                <!-- Mensaje emotivo -->
                 <p class="font-serif-body text-[#ebd1d1] text-[15px] sm:text-[16px] leading-relaxed mb-4">
                     Mirar atrás y ver todo lo vivido llena el corazón, y nada de eso tendría tanto sentido sin las personas que me acompañaron en el camino.
                 </p>
@@ -448,7 +379,6 @@
                     Quiero celebrar este cumpleaños tan especial rodeada de quienes más quiero.
                 </p>
 
-                <!-- Bloque de detalles del evento -->
                 <div class="w-full text-left space-y-2.5 text-[#f4dcdc] text-[15px] sm:text-[16px] font-serif-body bg-black/20 rounded-xl p-4 border border-[#f4dcdc]/10 mb-7">
                     <div class="flex items-start gap-2.5">
                         <i data-lucide="calendar" class="w-4 h-4 text-[#c5a880] shrink-0 mt-1"></i>
@@ -467,66 +397,53 @@
                     </div>
                 </div>
 
-                <!-- Línea divisoria -->
                 <div class="w-40 h-[1px] bg-gradient-to-r from-transparent via-[#f4dcdc]/60 to-transparent mb-5"></div>
 
-                <!-- Aviso de confirmación -->
                 <p class="font-script text-[1.75rem] sm:text-[1.95rem] text-[#f4dcdc] leading-snug mb-3">
                     Por favor confirmar asistencia<br>antes del 10 de Enero
                 </p>
 
-                <!-- Cierre -->
                 <p class="font-serif-body text-[#ebd1d1] text-sm sm:text-base tracking-wide">
                     ¡Gracias por ser parte de mi historia!
                 </p>
             </div>
         </article>
 
-        <!-- Botón principal debajo de la tarjeta -->
         <div class="w-full max-w-[440px] mt-6 px-2 flex flex-col items-center gap-4 fade-up-enter">
-            <button id="openRsvpBtn" class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-[#6b2737] via-[#8e3b46] to-[#6b2737] hover:brightness-110 active:scale-[0.98] text-[#f4dcdc] font-sans-ui font-medium text-sm tracking-[0.15em] uppercase shadow-[0_10px_25px_rgba(107,39,55,0.45)] border border-[#c5a880]/40 transition-all flex items-center justify-center gap-2.5">
+            <button type="button" id="openRsvpBtn" class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-[#6b2737] via-[#8e3b46] to-[#6b2737] hover:brightness-110 active:scale-[0.98] text-[#f4dcdc] font-sans-ui font-medium text-sm tracking-[0.15em] uppercase shadow-[0_10px_25px_rgba(107,39,55,0.45)] border border-[#c5a880]/40 transition-all flex items-center justify-center gap-2.5">
                 <i data-lucide="mail-check" class="w-4 h-4"></i>
                 <span>Confirmar asistencia</span>
             </button>
 
-            <!-- Botón secundario para volver a ver el sobre -->
-            <button id="replayEnvelopeBtn" class="text-[#ebd1d1]/60 hover:text-[#f4dcdc] font-sans-ui text-[11px] tracking-widest uppercase transition-colors flex items-center gap-1.5">
+            <button type="button" id="replayEnvelopeBtn" class="text-[#ebd1d1]/60 hover:text-[#f4dcdc] font-sans-ui text-[11px] tracking-widest uppercase transition-colors flex items-center gap-1.5">
                 <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                 <span>Volver a ver el sobre</span>
             </button>
         </div>
 
-        <!-- Pie de página discreto con acceso al Panel de Organizadora -->
         <footer class="mt-10 pb-4 text-center">
-            <button id="openAdminBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#ebd1d1]/40 hover:text-[#f4dcdc] hover:bg-white/5 font-sans-ui text-[11px] transition-all">
+            <button type="button" id="openAdminBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#ebd1d1]/40 hover:text-[#f4dcdc] hover:bg-white/5 font-sans-ui text-[11px] transition-all">
                 <i data-lucide="lock" class="w-3 h-3"></i>
                 <span>Panel de control (Organizadora)</span>
             </button>
         </footer>
     </main>
 
-    <!-- ================================================================
-         3. MODAL: FORMULARIO DE CONFIRMACIÓN (RSVP)
-         ================================================================ -->
+    <!-- 3. MODAL: FORMULARIO DE CONFIRMACIÓN (RSVP) -->
     <div id="rsvpModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="relative w-full max-w-md bg-[#1f1e1f] border border-[#f4dcdc]/20 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-            
-            <!-- Encabezado Modal -->
             <div class="flex items-center justify-between px-6 py-4 border-b border-[#f4dcdc]/10 bg-[#191a1a]/60">
                 <div>
                     <h2 class="font-display-italic text-2xl text-[#f4dcdc]">Confirmar asistencia</h2>
                     <p class="font-sans-ui text-[11px] text-[#ebd1d1]/60 uppercase tracking-wider">Mis 65 Años</p>
                 </div>
-                <button id="closeRsvpBtn" class="p-2 rounded-full text-[#ebd1d1]/60 hover:text-[#f4dcdc] hover:bg-white/5 transition-colors">
+                <button type="button" id="closeRsvpBtn" class="p-2 rounded-full text-[#ebd1d1]/60 hover:text-[#f4dcdc] hover:bg-white/5 transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- Contenido Formulario -->
             <div id="rsvpFormContainer" class="p-6 overflow-y-auto space-y-5">
                 <form id="rsvpForm" class="space-y-5">
-                    
-                    <!-- Nombre y Apellido -->
                     <div>
                         <label for="guestName" class="block font-sans-ui text-xs uppercase tracking-wider text-[#ebd1d1] mb-2">
                             Nombre y Apellido <span class="text-[#c5a880]">*</span>
@@ -535,7 +452,6 @@
                             class="w-full px-4 py-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/20 text-[#f4dcdc] placeholder-[#ebd1d1]/30 font-sans-ui text-sm focus:outline-none focus:border-[#c5a880] transition-colors">
                     </div>
 
-                    <!-- ¿Asistirás? -->
                     <div>
                         <label class="block font-sans-ui text-xs uppercase tracking-wider text-[#ebd1d1] mb-2">
                             ¿Asistirás? <span class="text-[#c5a880]">*</span>
@@ -555,27 +471,18 @@
                         <input type="hidden" id="guestAttending" value="Sí">
                     </div>
 
-                    <!-- Cantidad de personas (solo si elige Sí) -->
                     <div id="guestCountWrapper">
                         <label for="guestCount" class="block font-sans-ui text-xs uppercase tracking-wider text-[#ebd1d1] mb-2">
                             Cantidad de personas (incluyéndote)
                         </label>
                         <select id="guestCount"
                             class="w-full px-4 py-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/20 text-[#f4dcdc] font-sans-ui text-sm focus:outline-none focus:border-[#c5a880] transition-colors">
-                            <option value="1">1 persona</option>
-                            <option value="2">2 personas</option>
-                            <option value="3">3 personas</option>
-                            <option value="4">4 personas</option>
-                            <option value="5">5 personas</option>
-                            <option value="6">6 personas</option>
-                            <option value="7">7 personas</option>
-                            <option value="8">8 personas</option>
-                            <option value="9">9 personas</option>
-                            <option value="10">10 personas</option>
+                            <option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option>
+                            <option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option>
+                            <option value="7">7 personas</option><option value="8">8 personas</option><option value="9">9 personas</option><option value="10">10 personas</option>
                         </select>
                     </div>
 
-                    <!-- Restricciones alimentarias -->
                     <div id="dietaryWrapper">
                         <label for="guestDietary" class="block font-sans-ui text-xs uppercase tracking-wider text-[#ebd1d1] mb-2">
                             Restricciones alimentarias / Alergias <span class="text-[#ebd1d1]/40 lowercase">(opcional)</span>
@@ -584,7 +491,6 @@
                             class="w-full px-4 py-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/20 text-[#f4dcdc] placeholder-[#ebd1d1]/30 font-sans-ui text-sm focus:outline-none focus:border-[#c5a880] transition-colors">
                     </div>
 
-                    <!-- Mensaje para la cumpleañera -->
                     <div>
                         <label for="guestMessage" class="block font-sans-ui text-xs uppercase tracking-wider text-[#ebd1d1] mb-2">
                             Mensaje para la cumpleañera <span class="text-[#ebd1d1]/40 lowercase">(opcional)</span>
@@ -593,9 +499,205 @@
                             class="w-full px-4 py-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/20 text-[#f4dcdc] placeholder-[#ebd1d1]/30 font-sans-ui text-sm focus:outline-none focus:border-[#c5a880] transition-colors resize-none"></textarea>
                     </div>
 
-                    <!-- Mensaje de error si falla -->
                     <p id="rsvpError" class="hidden text-xs font-sans-ui text-rose-400 bg-rose-950/40 border border-rose-500/30 rounded-lg p-3"></p>
 
-                    <!-- Botón Enviar -->
                     <button type="submit" id="submitRsvpBtn"
-                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#6b2737] to-[#8e3b46] hover:brightness-110 active:scale-[0.98] text-[#f4dcdc] font-sans-ui text-xs font-semibold tracking-[0.15em] uppercase shadow-lg transition-all
+                        class="w-full py-3.5 rounded-full bg-gradient-to-r from-[#6b2737] to-[#8e3b46] hover:brightness-110 active:scale-[0.98] text-[#f4dcdc] font-sans-ui text-xs font-semibold tracking-[0.15em] uppercase shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span>Enviar confirmación</span>
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="rsvpSuccessContainer" class="hidden p-8 text-center flex-col items-center justify-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-[#6b2737]/40 border border-[#c5a880]/50 flex items-center justify-center text-[#f4dcdc] mx-auto">
+                    <i data-lucide="heart" class="w-7 h-7 fill-[#f4dcdc]/20"></i>
+                </div>
+                <h3 class="font-display-italic text-3xl text-[#f4dcdc]">¡Muchas gracias!</h3>
+                <p id="rsvpSuccessText" class="font-serif-body text-lg text-[#ebd1d1] leading-relaxed">
+                    Tu respuesta fue registrada con éxito. ¡Te esperamos para celebrar juntos!
+                </p>
+                <button type="button" id="backToInvitationFromSuccess" class="mt-4 px-8 py-3 rounded-full border border-[#c5a880]/50 text-[#f4dcdc] hover:bg-white/5 font-sans-ui text-xs uppercase tracking-widest transition-all">
+                    Volver a la invitación
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL: PIN DE SEGURIDAD -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-xs bg-[#1f1e1f] border border-[#f4dcdc]/20 rounded-2xl p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-[#6b2737]/30 border border-[#c5a880]/40 flex items-center justify-center mx-auto mb-3 text-[#c5a880]">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display-italic text-2xl text-[#f4dcdc] mb-1">Acceso Organizadora</h3>
+            <p class="font-sans-ui text-[11px] text-[#ebd1d1]/60 mb-4">Ingresá el PIN para ver la lista de invitados.<br><span class="text-[#c5a880]">(PIN de prueba: 1234)</span></p>
+            <form id="pinForm" class="space-y-4">
+                <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••"
+                    class="w-full text-center tracking-[0.5em] text-xl py-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/20 text-[#f4dcdc] focus:outline-none focus:border-[#c5a880]">
+                <p id="pinError" class="hidden text-xs font-sans-ui text-rose-400">PIN incorrecto. Intentá nuevamente.</p>
+                <div class="flex gap-2">
+                    <button type="button" id="cancelPinBtn" class="flex-1 py-2.5 rounded-xl border border-[#f4dcdc]/20 text-[#ebd1d1] font-sans-ui text-xs">Cancelar</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#6b2737] text-[#f4dcdc] font-sans-ui text-xs font-medium">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. MODAL: LISTA DE CONFIRMACIONES -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#1f1e1f] border border-[#f4dcdc]/20 rounded-2xl p-6 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-[#f4dcdc]/10">
+                <h3 class="font-display-italic text-2xl text-[#f4dcdc]">Confirmaciones</h3>
+                <button type="button" id="closeAdminBtn" class="p-1.5 text-[#ebd1d1]/70 hover:text-[#f4dcdc]"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="adminList" class="mt-4 space-y-2.5 overflow-y-auto text-sm font-sans-ui"></div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const APPS_SCRIPT_URL = ""; // Pegá acá tu URL de Google Apps Script si la tenés
+        const ADMIN_PIN = "1234";
+        const STORAGE_KEY = "norma_65_rsvp_list";
+
+        const envelopeScreen = document.getElementById("envelopeScreen");
+        const envelopeWrapper = document.getElementById("envelopeWrapper");
+        const invitationScreen = document.getElementById("invitationScreen");
+        let isOpeningEnvelope = false;
+
+        function openEnvelope() {
+            if (isOpeningEnvelope) return;
+            isOpeningEnvelope = true;
+            envelopeWrapper.classList.add("is-open");
+            setTimeout(() => {
+                envelopeScreen.classList.add("opened");
+                invitationScreen.classList.remove("hidden");
+                invitationScreen.classList.add("flex");
+            }, 950);
+        }
+
+        envelopeWrapper.addEventListener("click", openEnvelope);
+        envelopeWrapper.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        document.getElementById("replayEnvelopeBtn").addEventListener("click", () => {
+            isOpeningEnvelope = false;
+            invitationScreen.classList.add("hidden");
+            invitationScreen.classList.remove("flex");
+            envelopeWrapper.classList.remove("is-open");
+            envelopeScreen.classList.remove("opened");
+        });
+
+        const rsvpModal = document.getElementById("rsvpModal");
+        const rsvpForm = document.getElementById("rsvpForm");
+        const rsvpFormContainer = document.getElementById("rsvpFormContainer");
+        const rsvpSuccessContainer = document.getElementById("rsvpSuccessContainer");
+        const guestAttending = document.getElementById("guestAttending");
+        const btnAttendYes = document.getElementById("btnAttendYes");
+        const btnAttendNo = document.getElementById("btnAttendNo");
+        const guestCountWrapper = document.getElementById("guestCountWrapper");
+        const dietaryWrapper = document.getElementById("dietaryWrapper");
+
+        document.getElementById("openRsvpBtn").addEventListener("click", () => {
+            rsvpForm.reset();
+            setAttending("Sí");
+            rsvpSuccessContainer.classList.add("hidden");
+            rsvpSuccessContainer.classList.remove("flex");
+            rsvpFormContainer.classList.remove("hidden");
+            rsvpModal.classList.remove("hidden");
+        });
+
+        document.getElementById("closeRsvpBtn").addEventListener("click", () => rsvpModal.classList.add("hidden"));
+        document.getElementById("backToInvitationFromSuccess").addEventListener("click", () => rsvpModal.classList.add("hidden"));
+
+        function setAttending(val) {
+            guestAttending.value = val;
+            const isYes = val === "Sí";
+            btnAttendYes.className = isYes
+                ? "attend-option py-3 px-3 rounded-xl border border-[#c5a880] bg-[#6b2737] text-[#f4dcdc] font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5"
+                : "attend-option py-3 px-3 rounded-xl border border-[#f4dcdc]/20 bg-[#161516] text-[#ebd1d1]/70 font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5";
+            btnAttendNo.className = !isYes
+                ? "attend-option py-3 px-3 rounded-xl border border-[#c5a880] bg-[#6b2737] text-[#f4dcdc] font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5"
+                : "attend-option py-3 px-3 rounded-xl border border-[#f4dcdc]/20 bg-[#161516] text-[#ebd1d1]/70 font-sans-ui text-xs font-medium tracking-wide transition-all flex items-center justify-center gap-1.5";
+            guestCountWrapper.classList.toggle("hidden", !isYes);
+            dietaryWrapper.classList.toggle("hidden", !isYes);
+        }
+
+        btnAttendYes.addEventListener("click", () => setAttending("Sí"));
+        btnAttendNo.addEventListener("click", () => setAttending("No"));
+
+        rsvpForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById("guestName").value.trim(),
+                attending: guestAttending.value,
+                count: guestAttending.value === "Sí" ? document.getElementById("guestCount").value : "0",
+                dietary: document.getElementById("guestDietary").value.trim(),
+                message: document.getElementById("guestMessage").value.trim(),
+                date: new Date().toLocaleString("es-AR")
+            };
+
+            const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            current.unshift(payload);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+
+            if (APPS_SCRIPT_URL) {
+                try {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            rsvpFormContainer.classList.add("hidden");
+            rsvpSuccessContainer.classList.remove("hidden");
+            rsvpSuccessContainer.classList.add("flex");
+        });
+
+        const pinModal = document.getElementById("pinModal");
+        const adminModal = document.getElementById("adminModal");
+        document.getElementById("openAdminBtn").addEventListener("click", () => {
+            document.getElementById("pinInput").value = "";
+            document.getElementById("pinError").classList.add("hidden");
+            pinModal.classList.remove("hidden");
+        });
+        document.getElementById("cancelPinBtn").addEventListener("click", () => pinModal.classList.add("hidden"));
+        document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.add("hidden"));
+
+        document.getElementById("pinForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (document.getElementById("pinInput").value === ADMIN_PIN) {
+                pinModal.classList.add("hidden");
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                const container = document.getElementById("adminList");
+                container.innerHTML = list.length
+                    ? list.map(item => `
+                        <div class="p-3 rounded-xl bg-[#161516] border border-[#f4dcdc]/15">
+                            <div class="flex justify-between font-medium text-[#f4dcdc]">
+                                <span>${item.name}</span>
+                                <span>${item.attending === "Sí" ? `Asiste (${item.count})` : "No asiste"}</span>
+                            </div>
+                            ${item.dietary ? `<p class="text-xs text-[#c5a880] mt-1">Dieta: ${item.dietary}</p>` : ""}
+                            ${item.message ? `<p class="text-xs text-[#ebd1d1]/80 mt-1">"${item.message}"</p>` : ""}
+                        </div>
+                    `).join("")
+                    : `<p class="text-[#ebd1d1]/60 text-center py-6">Todavía no hay confirmaciones locales.</p>`;
+                adminModal.classList.remove("hidden");
+            } else {
+                document.getElementById("pinError").classList.remove("hidden");
+            }
+        });
+    </script>
+</body>
+</html>
