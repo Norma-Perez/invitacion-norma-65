@@ -24,25 +24,20 @@
             --gold-btn: linear-gradient(90deg, #745d2a 0%, #b5964b 50%, #745d2a 100%);
         }
 
-        body {
+       body {
             min-height: 100dvh;
             margin: 0;
             color: var(--blush);
             font-family: 'Cormorant Garamond', serif;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
-            /* 1. Fondo mármol rosa con vetas doradas */
-            background-color: #c99aa8;
-            background-image:
-                radial-gradient(ellipse at 18% 12%, rgba(255, 232, 238, 0.72), transparent 45%),
-                radial-gradient(ellipse at 82% 24%, rgba(224, 184, 98, 0.42), transparent 40%),
-                radial-gradient(ellipse at 28% 72%, rgba(214, 152, 170, 0.65), transparent 50%),
-                radial-gradient(ellipse at 76% 84%, rgba(255, 224, 232, 0.58), transparent 48%),
-                repeating-linear-gradient(124deg, rgba(218, 176, 86, 0.34) 0px, rgba(218, 176, 86, 0.14) 2px, transparent 5px, transparent 26px),
-                repeating-linear-gradient(36deg, rgba(255, 240, 244, 0.28) 0px, transparent 9px, transparent 34px),
-                linear-gradient(155deg, #e8c3ce 0%, #cf9aa9 48%, #b87e8f 100%);
+            background-color: #d7aeb9;
+            background-image: url('./fondo.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
-
         .font-script { font-family: 'Great Vibes', cursive; }
         .font-display-italic { font-family: 'Playfair Display', serif; font-style: italic; }
         .font-serif-body { font-family: 'Cormorant Garamond', serif; }
