@@ -18,13 +18,13 @@
 
     <style>
         :root {
-            --paper-black: #171718;
+            --paper-black: #141415;
             --blush: #f4dcdc;
             --gold: #d4b475;
             --gold-btn: linear-gradient(90deg, #745d2a 0%, #b5964b 50%, #745d2a 100%);
         }
 
-       body {
+        body {
             min-height: 100dvh;
             margin: 0;
             color: var(--blush);
@@ -66,19 +66,21 @@
             justify-content: center;
         }
 
-        /* 3. Textura de papel negro mate */
+        /* Textura de papel negro mate tipo referencia */
         .paper-grain {
+            background-color: #151516;
             background-image:
-                radial-gradient(rgba(255, 255, 255, 0.06) 0.7px, transparent 0.7px),
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 6px);
-            background-size: 5px 5px, 12px 12px;
+                radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.05), transparent 55%),
+                radial-gradient(rgba(255, 255, 255, 0.055) 0.65px, transparent 0.65px),
+                repeating-linear-gradient(32deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 2px, transparent 2px, transparent 7px);
+            background-size: 100% 100%, 4px 4px, 14px 14px;
         }
 
         /* Sobre 3D centrado */
         .envelope-stage {
             position: relative;
             width: min(90vw, 375px);
-            height: 252px;
+            height: 284px;
             perspective: 1500px;
             cursor: pointer;
             user-select: none;
@@ -90,7 +92,7 @@
         /* Al abrirse, baja un poco y pasa DETRÁS de la tarjeta */
         .envelope-stage.is-behind {
             z-index: 5;
-            transform: translateY(155px) scale(0.98);
+            transform: translateY(170px) scale(0.98);
             pointer-events: none;
         }
 
@@ -111,13 +113,12 @@
             inset: 0;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: 4px;
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+            border-radius: 3px;
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72);
         }
 
         .envelope-back-face {
-            background-color: #161517;
-            border: 1px solid rgba(212, 180, 117, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -126,7 +127,7 @@
 
         .envelope-front-face {
             transform: rotateY(180deg);
-            background-color: #161517;
+            background-color: #141415;
             overflow: visible;
         }
 
@@ -157,9 +158,9 @@
         .envelope-flap-inner {
             width: 100%;
             height: 100%;
-            background-color: #1d1b1e;
+            background-color: #1a1a1c;
             clip-path: polygon(0 0, 50% 100%, 100% 0);
-            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.85));
         }
 
         .envelope-stage.is-opening .envelope-flap {
@@ -172,40 +173,52 @@
             inset: 0;
             z-index: 4;
             overflow: hidden;
-            border-radius: 4px;
+            border-radius: 3px;
             pointer-events: none;
         }
 
         .pocket-left {
             position: absolute; inset: 0;
-            background-color: #1b191c;
-            clip-path: polygon(0 0, 58% 52%, 0 100%);
+            background-color: #171719;
+            clip-path: polygon(0 0, 58% 53%, 0 100%);
+            box-shadow: inset -2px 0 8px rgba(0, 0, 0, 0.8);
         }
         .pocket-right {
             position: absolute; inset: 0;
-            background-color: #1b191c;
-            clip-path: polygon(100% 0, 42% 52%, 100% 100%);
+            background-color: #161618;
+            clip-path: polygon(100% 0, 42% 53%, 100% 100%);
+            box-shadow: inset 2px 0 8px rgba(0, 0, 0, 0.8);
         }
         .pocket-bottom {
             position: absolute; inset: 0;
-            background-color: #131214;
-            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            background-color: #121213;
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
         }
 
-        /* 4. Sello de cera negro en relieve */
+        /* Líneas de doblez sutiles como el sobre de referencia */
+        .envelope-creases {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Sello de cera negro en relieve */
         .wax-seal {
             position: absolute;
-            top: 56%; left: 50%;
+            top: 58%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 78px; height: 78px;
+            width: 82px; height: 82px;
             border-radius: 46% 54% 48% 52% / 53% 45% 55% 47%;
             background:
-                radial-gradient(circle at 30% 25%, #3d3b3e 0%, #171618 58%, #070708 100%);
+                radial-gradient(circle at 30% 24%, #38363a 0%, #141315 58%, #050506 100%);
             box-shadow:
-                0 10px 22px rgba(0, 0, 0, 0.88),
-                0 0 0 3px rgba(10, 10, 11, 0.9),
-                inset 0 3px 5px rgba(255, 255, 255, 0.22),
-                inset 0 -6px 10px rgba(0, 0, 0, 0.92);
+                0 12px 24px rgba(0, 0, 0, 0.92),
+                0 0 0 3px rgba(8, 8, 9, 0.95),
+                inset 0 3px 5px rgba(255, 255, 255, 0.24),
+                inset 0 -7px 11px rgba(0, 0, 0, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.14);
             display: flex; align-items: center; justify-content: center;
             z-index: 6;
@@ -217,8 +230,8 @@
             position: absolute;
             inset: 7px;
             border-radius: 50% 47% 53% 50% / 48% 52% 48% 52%;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
             pointer-events: none;
         }
 
@@ -234,7 +247,17 @@
             transform: translate(-50%, -50%) scale(0.65);
         }
 
-        /* Tarjeta SUPERPUESTA al frente (absoluta dentro de scene-box) */
+        /* Leyenda inferior clara garantizada */
+        #stageHint {
+            color: #fff6f7 !important;
+            background: rgba(20, 12, 16, 0.55);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 244, 246, 0.22);
+        }
+
+        /* Tarjeta SUPERPUESTA al frente */
         .invitation-sheet {
             position: absolute;
             top: 50%;
@@ -292,13 +315,14 @@
             <!-- SOBRE 3D CENTRADO -->
             <div id="envelopeStage" class="envelope-stage" role="button" tabindex="0" aria-label="Abrir invitación">
                 <div class="envelope-card-3d">
-                    <!-- 2. Saludo inicial -->
+                    <!-- Dorso con saludo -->
                     <div class="envelope-face envelope-back-face paper-grain">
-                        <p class="font-script text-3xl sm:text-4xl text-[#f4dcdc]/95 tracking-wide text-center">
+                        <p class="font-script text-[28px] sm:text-[33px] text-[#f4dcdc]/95 tracking-wide text-center">
                             Está cordialmente invitado/a
                         </p>
                     </div>
 
+                    <!-- Frente con textura, pliegues y sello -->
                     <div class="envelope-face envelope-front-face paper-grain">
                         <div class="envelope-liner"></div>
                         <div class="envelope-flap">
@@ -309,10 +333,15 @@
                             <div class="pocket-right paper-grain"></div>
                             <div class="pocket-bottom paper-grain"></div>
                         </div>
-                        <!-- 4. Sello de cera negro en relieve -->
+                        <svg class="envelope-creases" viewBox="0 0 375 284" preserveAspectRatio="none">
+                            <line x1="0" y1="0" x2="187.5" y2="170" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
+                            <line x1="375" y1="0" x2="187.5" y2="170" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
+                            <line x1="0" y1="284" x2="187.5" y2="128" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                            <line x1="375" y1="284" x2="187.5" y2="128" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                        </svg>
                         <div class="wax-seal">
                             <img src="sello-65.png" alt="65" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <span class="font-display-italic text-2xl font-semibold text-[#d4d0d2] tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.95)]" style="display:none;">65</span>
+                            <span class="font-display-italic text-2xl font-semibold text-[#d4d0d2] tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.95)]">65</span>
                         </div>
                     </div>
                 </div>
@@ -321,7 +350,6 @@
             <!-- TARJETA QUE SALE Y SE SUPERPONE -->
             <article id="invitationSheet" class="invitation-sheet">
                 <div class="invitation-card">
-                    <!-- 5. Flores realistas en acuarela (subí flores-acuarela.jpg al repo) -->
                     <img src="flores-acuarela.jpg" alt="" class="absolute inset-y-0 left-0 h-full w-44 sm:w-48 object-cover object-left pointer-events-none select-none" onerror="this.style.display='none';">
                     <div class="absolute inset-y-0 left-28 w-20 bg-gradient-to-r from-transparent to-[#161617] pointer-events-none"></div>
 
@@ -356,7 +384,7 @@
             </article>
         </div>
 
-        <p id="stageHint" class="mt-3 font-sans-ui text-[11px] tracking-[0.22em] uppercase text-[#2d1821] font-medium text-center z-20">
+        <p id="stageHint" class="mt-3 font-sans-ui text-[11px] tracking-[0.22em] uppercase font-medium text-center z-20">
             Tocá el sobre para girar y abrir
         </p>
 
@@ -365,11 +393,11 @@
                 Confirmar asistencia
             </button>
 
-            <div class="flex items-center gap-5 text-[11px] font-sans-ui tracking-widest uppercase text-[#2d1821]/80 font-medium">
-                <button type="button" id="replayBtn" class="hover:text-[#161517] flex items-center gap-1">
+            <div class="flex items-center gap-5 text-[11px] font-sans-ui tracking-widest uppercase text-[#fff6f7] font-medium drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                <button type="button" id="replayBtn" class="hover:text-white flex items-center gap-1">
                     <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Repetir sobre
                 </button>
-                <button type="button" id="openAdminBtn" class="hover:text-[#161517] flex items-center gap-1">
+                <button type="button" id="openAdminBtn" class="hover:text-white flex items-center gap-1">
                     <i data-lucide="lock" class="w-3 h-3"></i> Organizadora
                 </button>
             </div>
