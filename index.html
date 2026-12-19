@@ -31,15 +31,16 @@
             font-family: 'Cormorant Garamond', serif;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
-            /* Mármol rosa con vetas doradas */
-            background-color: #2b1820;
+            /* 1. Fondo mármol rosa con vetas doradas */
+            background-color: #c99aa8;
             background-image:
-                radial-gradient(ellipse at 18% 15%, rgba(247, 206, 216, 0.28), transparent 46%),
-                radial-gradient(ellipse at 85% 28%, rgba(212, 180, 117, 0.22), transparent 44%),
-                radial-gradient(ellipse at 55% 88%, rgba(196, 126, 146, 0.24), transparent 52%),
-                repeating-linear-gradient(122deg, rgba(212, 180, 117, 0.11) 0px, rgba(212, 180, 117, 0.04) 2px, transparent 5px, transparent 22px),
-                repeating-linear-gradient(38deg, rgba(248, 224, 230, 0.07) 0px, transparent 7px, transparent 34px),
-                linear-gradient(160deg, #472834 0%, #2a171f 55%, #190e13 100%);
+                radial-gradient(ellipse at 18% 12%, rgba(255, 232, 238, 0.72), transparent 45%),
+                radial-gradient(ellipse at 82% 24%, rgba(224, 184, 98, 0.42), transparent 40%),
+                radial-gradient(ellipse at 28% 72%, rgba(214, 152, 170, 0.65), transparent 50%),
+                radial-gradient(ellipse at 76% 84%, rgba(255, 224, 232, 0.58), transparent 48%),
+                repeating-linear-gradient(124deg, rgba(218, 176, 86, 0.34) 0px, rgba(218, 176, 86, 0.14) 2px, transparent 5px, transparent 26px),
+                repeating-linear-gradient(36deg, rgba(255, 240, 244, 0.28) 0px, transparent 9px, transparent 34px),
+                linear-gradient(155deg, #e8c3ce 0%, #cf9aa9 48%, #b87e8f 100%);
         }
 
         .font-script { font-family: 'Great Vibes', cursive; }
@@ -68,6 +69,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+        }
+
+        /* 3. Textura de papel negro mate */
+        .paper-grain {
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.06) 0.7px, transparent 0.7px),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 6px);
+            background-size: 5px 5px, 12px 12px;
         }
 
         /* Sobre 3D centrado */
@@ -108,15 +117,12 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             border-radius: 4px;
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72);
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
         }
 
         .envelope-back-face {
-            background:
-                radial-gradient(circle at 50% 45%, rgba(244, 220, 220, 0.06), transparent 65%),
-                repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px),
-                linear-gradient(155deg, #242124 0%, #141215 100%);
-            border: 1px solid rgba(212, 180, 117, 0.22);
+            background-color: #161517;
+            border: 1px solid rgba(212, 180, 117, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -125,7 +131,7 @@
 
         .envelope-front-face {
             transform: rotateY(180deg);
-            background: #171618;
+            background-color: #161517;
             overflow: visible;
         }
 
@@ -156,9 +162,9 @@
         .envelope-flap-inner {
             width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, #282529 0%, #161517 100%);
+            background-color: #1d1b1e;
             clip-path: polygon(0 0, 50% 100%, 100% 0);
-            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
         }
 
         .envelope-stage.is-opening .envelope-flap {
@@ -177,33 +183,55 @@
 
         .pocket-left {
             position: absolute; inset: 0;
-            background: linear-gradient(125deg, #201e21 0%, #151416 100%);
+            background-color: #1b191c;
             clip-path: polygon(0 0, 58% 52%, 0 100%);
         }
         .pocket-right {
             position: absolute; inset: 0;
-            background: linear-gradient(235deg, #201e21 0%, #151416 100%);
+            background-color: #1b191c;
             clip-path: polygon(100% 0, 42% 52%, 100% 100%);
         }
         .pocket-bottom {
             position: absolute; inset: 0;
-            background: linear-gradient(0deg, #121113 0%, #232124 100%);
+            background-color: #131214;
             clip-path: polygon(0 100%, 50% 44%, 100% 100%);
         }
 
-        /* Sello 65 limpio */
+        /* 4. Sello de cera negro en relieve */
         .wax-seal {
             position: absolute;
             top: 56%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 72px; height: 72px;
-            border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
-            background: radial-gradient(circle at 32% 28%, #5e474e 0%, #281e22 58%, #120e10 100%);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.78), inset 0 2px 4px rgba(244,220,220,0.18);
-            border: 1px solid rgba(212, 180, 117, 0.4);
+            width: 78px; height: 78px;
+            border-radius: 46% 54% 48% 52% / 53% 45% 55% 47%;
+            background:
+                radial-gradient(circle at 30% 25%, #3d3b3e 0%, #171618 58%, #070708 100%);
+            box-shadow:
+                0 10px 22px rgba(0, 0, 0, 0.88),
+                0 0 0 3px rgba(10, 10, 11, 0.9),
+                inset 0 3px 5px rgba(255, 255, 255, 0.22),
+                inset 0 -6px 10px rgba(0, 0, 0, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             display: flex; align-items: center; justify-content: center;
             z-index: 6;
             transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border-radius: 50% 47% 53% 50% / 48% 52% 48% 52%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+            pointer-events: none;
+        }
+
+        .wax-seal img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
         }
 
         .envelope-stage.is-opening .wax-seal {
@@ -235,7 +263,7 @@
         .invitation-card {
             background-color: #161617;
             border: 1px solid rgba(212, 180, 117, 0.25);
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
             position: relative;
             overflow: hidden;
             border-radius: 4px;
@@ -258,7 +286,7 @@
 
         .btn-gold-rsvp {
             background: var(--gold-btn);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
         }
     </style>
 </head>
@@ -269,24 +297,27 @@
             <!-- SOBRE 3D CENTRADO -->
             <div id="envelopeStage" class="envelope-stage" role="button" tabindex="0" aria-label="Abrir invitación">
                 <div class="envelope-card-3d">
-                    <div class="envelope-face envelope-back-face">
-                        <p class="font-script text-3xl sm:text-4xl text-[#f4dcdc]/90 tracking-wide">
-                            Está cordialmente invitada
+                    <!-- 2. Saludo inicial -->
+                    <div class="envelope-face envelope-back-face paper-grain">
+                        <p class="font-script text-3xl sm:text-4xl text-[#f4dcdc]/95 tracking-wide text-center">
+                            Está cordialmente invitado/a
                         </p>
                     </div>
 
-                    <div class="envelope-face envelope-front-face">
+                    <div class="envelope-face envelope-front-face paper-grain">
                         <div class="envelope-liner"></div>
                         <div class="envelope-flap">
-                            <div class="envelope-flap-inner"></div>
+                            <div class="envelope-flap-inner paper-grain"></div>
                         </div>
                         <div class="envelope-pockets">
-                            <div class="pocket-left"></div>
-                            <div class="pocket-right"></div>
-                            <div class="pocket-bottom"></div>
+                            <div class="pocket-left paper-grain"></div>
+                            <div class="pocket-right paper-grain"></div>
+                            <div class="pocket-bottom paper-grain"></div>
                         </div>
+                        <!-- 4. Sello de cera negro en relieve -->
                         <div class="wax-seal">
-                            <span class="font-display-italic text-2xl font-semibold text-[#f4dcdc]">65</span>
+                            <img src="sello-65.png" alt="65" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span class="font-display-italic text-2xl font-semibold text-[#d4d0d2] tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.95)]" style="display:none;">65</span>
                         </div>
                     </div>
                 </div>
@@ -295,54 +326,9 @@
             <!-- TARJETA QUE SALE Y SE SUPERPONE -->
             <article id="invitationSheet" class="invitation-sheet">
                 <div class="invitation-card">
-                    <!-- Si subís tu imagen como peonias.jpg al repo, descomentá estas 2 líneas y ocultá el <svg> de abajo -->
-                    <!-- <img src="peonias.jpg" alt="" class="absolute inset-y-0 left-0 h-full w-44 object-cover object-left pointer-events-none select-none"> -->
-
-                    <svg class="absolute top-0 left-0 h-full w-40 sm:w-44 pointer-events-none select-none" viewBox="0 0 190 760" preserveAspectRatio="xMinYMid slice" fill="none">
-                        <defs>
-                            <radialGradient id="petalPink" cx="40%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#fff0f3"/>
-                                <stop offset="50%" stop-color="#eab4c0"/>
-                                <stop offset="100%" stop-color="#8b4759"/>
-                            </radialGradient>
-                            <radialGradient id="petalBurgundy" cx="40%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#b8566b"/>
-                                <stop offset="55%" stop-color="#702536"/>
-                                <stop offset="100%" stop-color="#350f19"/>
-                            </radialGradient>
-                        </defs>
-                        <!-- Hojas en capas -->
-                        <path d="M5 90 C65 25, 145 15, 172 30 C135 68, 70 105, 5 90 Z" fill="#465749"/>
-                        <path d="M0 205 C68 150, 148 150, 174 185 C115 218, 52 225, 0 205 Z" fill="#5e705d"/>
-                        <path d="M0 440 C60 390, 130 395, 156 425 C102 455, 42 460, 0 440 Z" fill="#4e6152"/>
-                        <path d="M10 660 C72 620, 146 635, 170 695 C108 712, 42 695, 10 660 Z" fill="#364442"/>
-                        <!-- Peonía superior -->
-                        <g transform="translate(46, 128)">
-                            <ellipse cx="-18" cy="-24" rx="34" ry="20" transform="rotate(-35 -18 -24)" fill="url(#petalPink)"/>
-                            <ellipse cx="26" cy="-22" rx="32" ry="19" transform="rotate(28 26 -22)" fill="#dfb0ba"/>
-                            <ellipse cx="-24" cy="18" rx="34" ry="20" transform="rotate(25 -24 18)" fill="url(#petalPink)"/>
-                            <ellipse cx="22" cy="22" rx="32" ry="19" transform="rotate(-22 22 22)" fill="#c98d9c"/>
-                            <circle cx="0" cy="0" r="34" fill="url(#petalPink)"/>
-                            <circle cx="2" cy="-2" r="12" fill="#d4b475" opacity="0.72"/>
-                        </g>
-                        <!-- Peonía media borgoña -->
-                        <g transform="translate(36, 335)">
-                            <ellipse cx="-16" cy="-26" rx="36" ry="22" transform="rotate(-30 -16 -26)" fill="url(#petalBurgundy)"/>
-                            <ellipse cx="28" cy="-16" rx="34" ry="20" transform="rotate(24 28 -16)" fill="#8c3548"/>
-                            <ellipse cx="-14" cy="26" rx="36" ry="22" transform="rotate(32 -14 26)" fill="url(#petalBurgundy)"/>
-                            <ellipse cx="26" cy="20" rx="34" ry="20" transform="rotate(-20 26 20)" fill="#5c1d2c"/>
-                            <circle cx="2" cy="0" r="38" fill="url(#petalBurgundy)"/>
-                            <circle cx="6" cy="0" r="11" fill="#f4dcdc" opacity="0.55"/>
-                        </g>
-                        <!-- Peonía inferior -->
-                        <g transform="translate(40, 558)">
-                            <ellipse cx="-18" cy="-24" rx="34" ry="20" transform="rotate(-32 -18 -24)" fill="url(#petalPink)"/>
-                            <ellipse cx="26" cy="-18" rx="32" ry="19" transform="rotate(22 26 -18)" fill="#dfb0ba"/>
-                            <ellipse cx="-16" cy="24" rx="34" ry="20" transform="rotate(28 -16 24)" fill="url(#petalPink)"/>
-                            <circle cx="0" cy="0" r="36" fill="url(#petalPink)"/>
-                            <circle cx="4" cy="2" r="12" fill="#d4b475" opacity="0.7"/>
-                        </g>
-                    </svg>
+                    <!-- 5. Flores realistas en acuarela (subí flores-acuarela.jpg al repo) -->
+                    <img src="flores-acuarela.jpg" alt="" class="absolute inset-y-0 left-0 h-full w-44 sm:w-48 object-cover object-left pointer-events-none select-none" onerror="this.style.display='none';">
+                    <div class="absolute inset-y-0 left-28 w-20 bg-gradient-to-r from-transparent to-[#161617] pointer-events-none"></div>
 
                     <div class="relative z-10 pl-32 sm:pl-36 pr-6 py-10 text-center flex flex-col items-center">
                         <p class="font-serif-body text-[#f4dcdc] text-base sm:text-lg mb-1">Te invito a celebrar mis</p>
@@ -375,7 +361,7 @@
             </article>
         </div>
 
-        <p id="stageHint" class="mt-3 font-sans-ui text-[11px] tracking-[0.22em] uppercase text-[#f4dcdc]/85 text-center z-20">
+        <p id="stageHint" class="mt-3 font-sans-ui text-[11px] tracking-[0.22em] uppercase text-[#2d1821] font-medium text-center z-20">
             Tocá el sobre para girar y abrir
         </p>
 
@@ -384,11 +370,11 @@
                 Confirmar asistencia
             </button>
 
-            <div class="flex items-center gap-5 text-[11px] font-sans-ui tracking-widest uppercase text-[#ebd1d1]/70">
-                <button type="button" id="replayBtn" class="hover:text-[#f4dcdc] flex items-center gap-1">
+            <div class="flex items-center gap-5 text-[11px] font-sans-ui tracking-widest uppercase text-[#2d1821]/80 font-medium">
+                <button type="button" id="replayBtn" class="hover:text-[#161517] flex items-center gap-1">
                     <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Repetir sobre
                 </button>
-                <button type="button" id="openAdminBtn" class="hover:text-[#f4dcdc] flex items-center gap-1">
+                <button type="button" id="openAdminBtn" class="hover:text-[#161517] flex items-center gap-1">
                     <i data-lucide="lock" class="w-3 h-3"></i> Organizadora
                 </button>
             </div>
