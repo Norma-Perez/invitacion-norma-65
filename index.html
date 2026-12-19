@@ -195,12 +195,12 @@
             clip-path: polygon(0 100%, 50% 45%, 100% 100%);
         }
 
-        /* Sello con imagen sellonegro.jpeg sin recuadro exterior */
+        /* Sello PNG transparente */
         .wax-seal {
             position: absolute;
             top: 58%; left: 50%;
             transform: translate(-50%, -50%);
-            width: 98px; height: 98px;
+            width: 102px; height: 102px;
             background: transparent;
             box-shadow: none;
             overflow: visible;
@@ -212,12 +212,9 @@
         .wax-seal img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            -webkit-mask-image: radial-gradient(circle, #000 56%, rgba(0, 0, 0, 0.65) 66%, transparent 74%);
-            mask-image: radial-gradient(circle, #000 56%, rgba(0, 0, 0, 0.65) 66%, transparent 74%);
-            mix-blend-mode: lighten;
-            filter: contrast(1.12) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.75));
+            object-fit: contain;
+            border-radius: 0;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
             display: block;
         }
 
@@ -307,7 +304,7 @@
                         </p>
                     </div>
 
-                    <!-- Frente con textura fondosobre.jpeg y sellonegro.jpeg -->
+                    <!-- Frente con textura fondosobre.jpeg y sellonegro1.png -->
                     <div class="envelope-face envelope-front-face paper-grain">
                         <div class="envelope-liner"></div>
                         <div class="envelope-flap">
@@ -319,7 +316,7 @@
                             <div class="pocket-bottom paper-grain"></div>
                         </div>
                         <div class="wax-seal">
-                            <img src="./sellonegro.jpeg" alt="Sello 65" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <img src="./sellonegro1.png" alt="Sello 65" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <span class="font-display-italic text-2xl font-semibold text-[#d4d0d2] tracking-tight drop-shadow-[0_2px_2px_rgba(0,0,0,0.95)]" style="display:none;">65</span>
                         </div>
                     </div>
