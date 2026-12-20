@@ -415,10 +415,19 @@
                 <textarea id="guestMessage" rows="3" placeholder="Mensaje para Norma (opcional)" class="w-full px-4 py-3 rounded-xl bg-[#151415] border border-[#f4dcdc]/20 text-[#f4dcdc] resize-none"></textarea>
                 <button type="submit" class="btn-gold-rsvp w-full py-3 rounded-xl text-[#f9f3e7] text-xs tracking-[0.2em] uppercase">Enviar confirmación</button>
             </form>
-            <div id="rsvpSuccess" class="hidden text-center py-4 space-y-3">
-                <h3 class="font-display-italic text-3xl text-[#f4dcdc]">¡Muchas gracias!</h3>
-                <p class="font-serif-body text-lg text-[#ebd1d1]">Tu respuesta fue registrada.</p>
-                <button type="button" id="closeSuccessBtn" class="px-6 py-2 rounded-full border border-[#c5a880]/50 text-xs uppercase tracking-widest">Volver</button>
+            <div id="rsvpSuccess" class="hidden text-center py-5 px-2 space-y-4">
+                <div class="flex items-center justify-center gap-3">
+                    <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#d4b475]/70"></span>
+                    <span class="text-[#d4b475] text-sm">✦</span>
+                    <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#d4b475]/70"></span>
+                </div>
+                <h3 id="rsvpSuccessTitle" class="font-display-italic text-3xl text-[#f4dcdc]">¡Qué alegría tenerte!</h3>
+                <p id="rsvpSuccessSubtitle" class="font-serif-body text-lg text-[#ebd1d1] leading-relaxed">
+                    Nos vemos el 23 de enero para celebrar.
+                </p>
+                <button type="button" id="closeSuccessBtn" class="btn-gold-rsvp mt-2 px-7 py-2.5 rounded-sm text-[#f9f3e7] font-sans-ui text-xs uppercase tracking-[0.2em] hover:brightness-110 transition-all">
+                    Volver a la invitación
+                </button>
             </div>
         </div>
     </div>
@@ -576,6 +585,17 @@
                 } catch (err) {
                     console.error(err);
                 }
+            }
+
+            const titleEl = document.getElementById("rsvpSuccessTitle");
+            const subtitleEl = document.getElementById("rsvpSuccessSubtitle");
+
+            if (isYes) {
+                titleEl.textContent = "¡Qué alegría tenerte!";
+                subtitleEl.textContent = "Nos vemos el 23 de enero para celebrar.";
+            } else {
+                titleEl.textContent = "Gracias por avisar con tanto cariño.";
+                subtitleEl.textContent = "Queda pendiente ese brindis para otro día.";
             }
 
             rsvpForm.classList.add("hidden");
