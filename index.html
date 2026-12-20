@@ -289,6 +289,24 @@
             background: var(--gold-btn);
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
         }
+
+        .rsvp-locked-badge {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            border-radius: 2px;
+            background: rgba(20, 16, 18, 0.84);
+            border: 1px solid rgba(212, 180, 117, 0.55);
+            color: #f4dcdc;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+            cursor: default;
+            user-select: none;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-[#6b2737] selection:text-[#f4dcdc]">
@@ -364,9 +382,11 @@
         </p>
 
         <div id="ctaArea" class="cta-area mt-4 flex flex-col items-center gap-3">
-            <button type="button" id="openRsvpBtn" class="btn-gold-rsvp w-full py-3.5 px-6 rounded-sm text-[#f9f3e7] font-sans-ui text-xs sm:text-sm font-medium tracking-[0.22em] uppercase hover:brightness-110 active:scale-[0.99] transition-all">
-                Confirmar asistencia
-            </button>
+            <div id="rsvpActionSlot" class="w-full">
+                <button type="button" id="openRsvpBtn" class="btn-gold-rsvp w-full py-3.5 px-6 rounded-sm text-[#f9f3e7] font-sans-ui text-xs sm:text-sm font-medium tracking-[0.22em] uppercase hover:brightness-110 active:scale-[0.99] transition-all">
+                    Confirmar asistencia
+                </button>
+            </div>
 
             <div class="flex items-center gap-5 text-[11px] font-sans-ui tracking-widest uppercase text-[#fff6f7] font-medium drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
                 <button type="button" id="replayBtn" class="hover:text-white flex items-center gap-1">
@@ -413,7 +433,7 @@
 
                 <!-- Siempre activo en "Ahí estaré" y "No asistiré" -->
                 <textarea id="guestMessage" rows="3" placeholder="Mensaje para Norma (opcional)" class="w-full px-4 py-3 rounded-xl bg-[#151415] border border-[#f4dcdc]/20 text-[#f4dcdc] resize-none"></textarea>
-                <button type="submit" class="btn-gold-rsvp w-full py-3 rounded-xl text-[#f9f3e7] text-xs tracking-[0.2em] uppercase">Enviar confirmación</button>
+                <button type="submit" id="submitRsvpBtn" class="btn-gold-rsvp w-full py-3 rounded-xl text-[#f9f3e7] text-xs tracking-[0.2em] uppercase">Enviar confirmación</button>
             </form>
             <div id="rsvpSuccess" class="hidden text-center py-5 px-2 space-y-3">
                 <h3 id="rsvpSuccessTitle" class="font-display-italic text-[27px] text-[#f4dcdc]">¡Qué alegría tenerte!</h3>
@@ -459,11 +479,48 @@
         const APPS_SCRIPT_URL = "";
         const ADMIN_PIN = "1234";
         const STORAGE_KEY = "norma_65_rsvp_list";
+        const USER_STATUS_KEY = "norma_65_user_rsvp_status";
 
         const envelopeStage = document.getElementById("envelopeStage");
         const stageHint = document.getElementById("stageHint");
         const invitationSheet = document.getElementById("invitationSheet");
         const ctaArea = document.getElementById("ctaArea");
+        const rsvpActionSlot = document.getElementById("rsvpActionSlot");
+
+        function getUserRsvpStatus() {
+            try {
+                return JSON.parse(localStorage.getItem(USER_STATUS_KEY) || "null");
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function setUserRsvpStatus(statusObj) {
+            localStorage.setItem(USER_STATUS_KEY, JSON.stringify(statusObj));
+        }
+
+        function renderRsvpActionState() {
+            const status = getUserRsvpStatus();
+            if (!status) {
+                rsvpActionSlot.innerHTML = `
+                    <button type="button" id="openRsvpBtn" class="btn-gold-rsvp w-full py-3.5 px-6 rounded-sm text-[#f9f3e7] font-sans-ui text-xs sm:text-sm font-medium tracking-[0.22em] uppercase hover:brightness-110 active:scale-[0.99] transition-all">
+                        Confirmar asistencia
+                    </button>
+                `;
+                document.getElementById("openRsvpBtn").addEventListener("click", openRsvpModal);
+                return;
+            }
+
+            const label = status.attending === "Sí"
+                ? "YA CONFIRMASTE TU ASISTENCIA"
+                : "YA CONFIRMASTE QUE NO PODRÁS ASISTIR";
+
+            rsvpActionSlot.innerHTML = `
+                <div role="status" aria-live="polite" class="rsvp-locked-badge">
+                    ${label}
+                </div>
+            `;
+        }
 
         let step = 0;
 
@@ -516,6 +573,7 @@
         const guestDietary = document.getElementById("guestDietary");
         const btnAttendYes = document.getElementById("btnAttendYes");
         const btnAttendNo = document.getElementById("btnAttendNo");
+        const submitRsvpBtn = document.getElementById("submitRsvpBtn");
 
         function setAttendanceMode(attending) {
             const isYes = attending === "Sí";
@@ -537,26 +595,37 @@
             }
         }
 
-        document.getElementById("openRsvpBtn").addEventListener("click", () => {
+        function openRsvpModal() {
+            if (getUserRsvpStatus()) return;
             rsvpForm.reset();
             rsvpForm.classList.remove("hidden");
             rsvpSuccess.classList.add("hidden");
+            submitRsvpBtn.disabled = false;
             guestCount.value = "1";
             setAttendanceMode("Sí");
             rsvpModal.classList.remove("hidden");
-        });
+        }
+
         document.getElementById("closeRsvpBtn").addEventListener("click", () => rsvpModal.classList.add("hidden"));
-        document.getElementById("closeSuccessBtn").addEventListener("click", () => rsvpModal.classList.add("hidden"));
+        document.getElementById("closeSuccessBtn").addEventListener("click", () => {
+            rsvpModal.classList.add("hidden");
+            renderRsvpActionState();
+        });
 
         btnAttendYes.addEventListener("click", () => setAttendanceMode("Sí"));
         btnAttendNo.addEventListener("click", () => setAttendanceMode("No"));
 
         rsvpForm.addEventListener("submit", async (e) => {
             e.preventDefault();
+            if (getUserRsvpStatus()) return;
+
+            submitRsvpBtn.disabled = true;
+
             const isYes = guestAttending.value === "Sí";
             const selectedOption = guestCount.options[guestCount.selectedIndex];
+            const guestName = document.getElementById("guestName").value.trim();
             const payload = {
-                name: document.getElementById("guestName").value.trim(),
+                name: guestName,
                 attending: guestAttending.value,
                 count: isYes ? guestCount.value : "0",
                 companionsLabel: isYes && selectedOption ? selectedOption.dataset.label : "No asiste",
@@ -568,6 +637,12 @@
             const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             current.unshift(payload);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+
+            setUserRsvpStatus({
+                attending: payload.attending,
+                name: payload.name,
+                date: payload.date
+            });
 
             if (APPS_SCRIPT_URL) {
                 try {
@@ -593,6 +668,7 @@
                 subtitleEl.textContent = "Queda pendiente ese brindis para otro día.";
             }
 
+            renderRsvpActionState();
             rsvpForm.classList.add("hidden");
             rsvpSuccess.classList.remove("hidden");
         });
@@ -620,6 +696,8 @@
                 document.getElementById("pinError").classList.remove("hidden");
             }
         });
+
+        renderRsvpActionState();
     </script>
 </body>
 </html>
