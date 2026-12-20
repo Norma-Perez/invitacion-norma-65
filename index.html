@@ -469,4 +469,235 @@
                 <h3 class="font-display-italic text-[21px] text-[#f4dcdc]">Confirmaciones</h3>
                 <button type="button" id="closeAdminBtn" class="p-1.5 text-[#ebd1d1]/70"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div id="admin
+            <div id="adminList" class="mt-4 space-y-2.5 overflow-y-auto text-sm font-sans-ui"></div>
+        </div>
+    </div>
+
+    <script>
+        if (window.lucide) lucide.createIcons();
+
+        const APPS_SCRIPT_URL = "";
+        const ADMIN_PIN = "1234";
+        const STORAGE_KEY = "norma_65_rsvp_list";
+        const USER_STATUS_KEY = "norma_65_user_rsvp_status";
+
+        const envelopeStage = document.getElementById("envelopeStage");
+        const stageHint = document.getElementById("stageHint");
+        const invitationSheet = document.getElementById("invitationSheet");
+        const ctaArea = document.getElementById("ctaArea");
+        const rsvpActionSlot = document.getElementById("rsvpActionSlot");
+
+        function getUserRsvpStatus() {
+            try {
+                return JSON.parse(localStorage.getItem(USER_STATUS_KEY) || "null");
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function setUserRsvpStatus(statusObj) {
+            localStorage.setItem(USER_STATUS_KEY, JSON.stringify(statusObj));
+        }
+
+        function renderRsvpActionState() {
+            const status = getUserRsvpStatus();
+            if (!status) {
+                rsvpActionSlot.innerHTML = `
+                    <button type="button" id="openRsvpBtn" class="btn-gold-rsvp w-full py-3.5 px-6 rounded-sm text-[#f9f3e7] font-sans-ui text-xs sm:text-sm font-medium tracking-[0.22em] uppercase hover:brightness-110 active:scale-[0.99] transition-all">
+                        Confirmar asistencia
+                    </button>
+                `;
+                document.getElementById("openRsvpBtn").addEventListener("click", openRsvpModal);
+                return;
+            }
+
+            const label = status.attending === "Sí"
+                ? "YA CONFIRMASTE TU ASISTENCIA"
+                : "YA CONFIRMASTE QUE NO PODRÁS ASISTIR";
+
+            rsvpActionSlot.innerHTML = `
+                <div role="status" aria-live="polite" class="rsvp-locked-badge">
+                    ${label}
+                </div>
+            `;
+        }
+
+        let step = 0;
+
+        function handleEnvelopeTap() {
+            if (step === 0) {
+                step = 1;
+                envelopeStage.classList.add("show-front");
+                stageHint.textContent = "Tocá de nuevo para romper el sello y abrir";
+                return;
+            }
+            if (step === 1) {
+                step = 2;
+                envelopeStage.classList.add("is-opening");
+                stageHint.classList.add("hidden");
+
+                setTimeout(() => {
+                    invitationSheet.classList.add("revealed");
+                    envelopeStage.classList.add("is-behind");
+                }, 420);
+
+                setTimeout(() => {
+                    ctaArea.classList.add("revealed");
+                }, 900);
+            }
+        }
+
+        envelopeStage.addEventListener("click", handleEnvelopeTap);
+        envelopeStage.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleEnvelopeTap();
+            }
+        });
+
+        document.getElementById("replayBtn").addEventListener("click", () => {
+            step = 0;
+            ctaArea.classList.remove("revealed");
+            invitationSheet.classList.remove("revealed");
+            envelopeStage.classList.remove("is-behind", "is-opening", "show-front");
+            stageHint.textContent = "Tocá el sobre para girar y abrir";
+            stageHint.classList.remove("hidden");
+        });
+
+        const rsvpModal = document.getElementById("rsvpModal");
+        const rsvpForm = document.getElementById("rsvpForm");
+        const rsvpSuccess = document.getElementById("rsvpSuccess");
+        const guestAttending = document.getElementById("guestAttending");
+        const attendanceExtras = document.getElementById("attendanceExtras");
+        const guestCount = document.getElementById("guestCount");
+        const guestDietary = document.getElementById("guestDietary");
+        const btnAttendYes = document.getElementById("btnAttendYes");
+        const btnAttendNo = document.getElementById("btnAttendNo");
+        const submitRsvpBtn = document.getElementById("submitRsvpBtn");
+
+        function setAttendanceMode(attending) {
+            const isYes = attending === "Sí";
+            guestAttending.value = attending;
+
+            if (isYes) {
+                btnAttendYes.className = "py-2.5 rounded-xl border border-[#c5a880] bg-[#6b2737] text-[#f4dcdc] text-xs";
+                btnAttendNo.className = "py-2.5 rounded-xl border border-[#f4dcdc]/20 bg-[#151415] text-[#ebd1d1]/70 text-xs";
+                attendanceExtras.classList.remove("hidden");
+                guestCount.disabled = false;
+                guestDietary.disabled = false;
+            } else {
+                btnAttendNo.className = "py-2.5 rounded-xl border border-[#c5a880] bg-[#6b2737] text-[#f4dcdc] text-xs";
+                btnAttendYes.className = "py-2.5 rounded-xl border border-[#f4dcdc]/20 bg-[#151415] text-[#ebd1d1]/70 text-xs";
+                attendanceExtras.classList.add("hidden");
+                guestCount.disabled = true;
+                guestDietary.disabled = true;
+                guestDietary.value = "";
+            }
+        }
+
+        function openRsvpModal() {
+            if (getUserRsvpStatus()) return;
+            rsvpForm.reset();
+            rsvpForm.classList.remove("hidden");
+            rsvpSuccess.classList.add("hidden");
+            submitRsvpBtn.disabled = false;
+            guestCount.value = "1";
+            setAttendanceMode("Sí");
+            rsvpModal.classList.remove("hidden");
+        }
+
+        document.getElementById("closeRsvpBtn").addEventListener("click", () => rsvpModal.classList.add("hidden"));
+        document.getElementById("closeSuccessBtn").addEventListener("click", () => {
+            rsvpModal.classList.add("hidden");
+            renderRsvpActionState();
+        });
+
+        btnAttendYes.addEventListener("click", () => setAttendanceMode("Sí"));
+        btnAttendNo.addEventListener("click", () => setAttendanceMode("No"));
+
+        rsvpForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (getUserRsvpStatus()) return;
+
+            submitRsvpBtn.disabled = true;
+
+            const isYes = guestAttending.value === "Sí";
+            const selectedOption = guestCount.options[guestCount.selectedIndex];
+            const guestName = document.getElementById("guestName").value.trim();
+            const payload = {
+                name: guestName,
+                attending: guestAttending.value,
+                count: isYes ? guestCount.value : "0",
+                companionsLabel: isYes && selectedOption ? selectedOption.dataset.label : "No asiste",
+                dietary: isYes ? guestDietary.value.trim() : "",
+                message: document.getElementById("guestMessage").value.trim(),
+                date: new Date().toLocaleString("es-AR")
+            };
+
+            const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            current.unshift(payload);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+
+            setUserRsvpStatus({
+                attending: payload.attending,
+                name: payload.name,
+                date: payload.date
+            });
+
+            if (APPS_SCRIPT_URL) {
+                try {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            const titleEl = document.getElementById("rsvpSuccessTitle");
+            const subtitleEl = document.getElementById("rsvpSuccessSubtitle");
+
+            if (isYes) {
+                titleEl.textContent = "¡Qué alegría tenerte!";
+                subtitleEl.textContent = "Nos vemos el 23 de enero para celebrar.";
+            } else {
+                titleEl.textContent = "Gracias por avisar con tanto cariño.";
+                subtitleEl.textContent = "Queda pendiente ese brindis para otro día.";
+            }
+
+            renderRsvpActionState();
+            rsvpForm.classList.add("hidden");
+            rsvpSuccess.classList.remove("hidden");
+        });
+
+        const pinModal = document.getElementById("pinModal");
+        const adminModal = document.getElementById("adminModal");
+        document.getElementById("openAdminBtn").addEventListener("click", () => {
+            document.getElementById("pinInput").value = "";
+            document.getElementById("pinError").classList.add("hidden");
+            pinModal.classList.remove("hidden");
+        });
+        document.getElementById("cancelPinBtn").addEventListener("click", () => pinModal.classList.add("hidden"));
+        document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.add("hidden"));
+
+        document.getElementById("pinForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (document.getElementById("pinInput").value === ADMIN_PIN) {
+                pinModal.classList.add("hidden");
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                document.getElementById("adminList").innerHTML = list.length
+                    ? list.map(i => `<div class="p-3 rounded-xl bg-[#151415] border border-[#f4dcdc]/15"><strong>${i.name}</strong> · ${i.attending === "Sí" ? `${i.companionsLabel || `Asiste (${i.count})`}${i.dietary ? ` · Sin TACC/Dieta: ${i.dietary}` : ""}` : "No asistirá"}${i.message ? `<p class="text-xs text-[#ebd1d1]/80 mt-1">"${i.message}"</p>` : ""}</div>`).join("")
+                    : `<p class="text-[#ebd1d1]/60 text-center py-6">Sin confirmaciones aún.</p>`;
+                adminModal.classList.remove("hidden");
+            } else {
+                document.getElementById("pinError").classList.remove("hidden");
+            }
+        });
+
+        renderRsvpActionState();
+    </script>
+</body>
+</html>
